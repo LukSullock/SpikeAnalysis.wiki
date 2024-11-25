@@ -1,6 +1,6 @@
-* [Introduction to Python][PythonIntro]
-* [The Spike Analysis Tool][SpikeAnalysis Tool]
-* [Using the Spike Analysis Tool][UsingTool]
+# [Introduction to Python][PythonIntro]
+# [The Spike Analysis Tool][SpikeAnalysis Tool]
+# [Using the Spike Analysis Tool][UsingTool]
 
 
 
