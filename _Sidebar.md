@@ -6,4 +6,4 @@
 
 [SpikeAnalysis Tool]: https://github.com/LukSullock/SpikeAnalysis/wiki/SpikeAnalysis-Tool
 [UsingTool]: https://github.com/LukSullock/SpikeAnalysis/wiki/Using-the-Spike-Analysis-Tool
-[PythonIntro]: 
+[PythonIntro]: https://github.com/LukSullock/SpikeAnalysis/wiki/Intro-to-Python
