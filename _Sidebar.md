@@ -1,10 +1,10 @@
-### [Introduction to Python][PythonIntro]
+* [Introduction to Python][PythonIntro]
   * [Definitions][Defs]
   * [Installing Python][Install]
   * [Using Python in Spyder][UsePy]
   * [Creating a GUI with PyQt5][PyQt]
-# [The Spike Analysis Tool][SpikeAnalysis Tool]
-# [Using the Spike Analysis Tool][UsingTool]
+* [The Spike Analysis Tool][SpikeAnalysis Tool]
+* [Using the Spike Analysis Tool][UsingTool]
 
 
 [SpikeAnalysis Tool]: https://github.com/LukSullock/SpikeAnalysis/wiki/SpikeAnalysis-Tool
