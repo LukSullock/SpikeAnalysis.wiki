@@ -1,1 +1,1 @@
-Welcome to the SpikeAnalysis wiki!
+This Wiki is designed to give students with no background in code the necessary knowledge, and tools to understand and replicate spike sorting in neuronal measurements.
