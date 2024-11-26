@@ -1,4 +1,5 @@
 * [Electrophysiology][ElePhy]
+* [Spike sorting guide][SpikeSort]
 * [Introduction to Python][PythonIntro]
   * [Definitions][Defs]
   * [Installing Python][InstallPy]
@@ -10,14 +11,14 @@
 * [Using the Spike Analysis Tool][UsingTool]
   * [Preparing data files][PrepData]
   * [Importing data files][ImpData]
-  * [Recording][Rec]
+  * [Recording data][Rec]
   * [Filtering data][FiltData]
   * [Running the Tool][RunTool]
   * [Batch run][BatchRun]
-* [Spike sorting guide][SpikeSort]
 
 
-[ElePhy]: 
+[ElePhy]: https://github.com/LukSullock/SpikeAnalysis/wiki/Electrophysiology
+[SpikeSort]: https://github.com/LukSullock/SpikeAnalysis/wiki/Spike-Sorting-Guide
 [SpikeAnalysis Tool]: https://github.com/LukSullock/SpikeAnalysis/wiki/SpikeAnalysis-Tool
 [UsingTool]: https://github.com/LukSullock/SpikeAnalysis/wiki/Using-the-Spike-Analysis-Tool
 [PythonIntro]: https://github.com/LukSullock/SpikeAnalysis/wiki/Intro-to-Python
@@ -29,8 +30,7 @@
 [FuncTool]: https://github.com/LukSullock/SpikeAnalysis/wiki/SpikeAnalysis-Tool#functions-of-the-tool
 [PrepData]: https://github.com/LukSullock/SpikeAnalysis/wiki/Using-the-Spike-Analysis-Tool#preparing-data-files
 [ImpData]: https://github.com/LukSullock/SpikeAnalysis/wiki/Using-the-Spike-Analysis-Tool#importing-data-files
-[Rec]: 
-[FiltData]: 
-[RunTool]: 
-[BatchRun]: 
-[SpikeSort]: 
+[Rec]: https://github.com/LukSullock/SpikeAnalysis/wiki/Using-the-Spike-Analysis-Tool#recording-data
+[FiltData]: https://github.com/LukSullock/SpikeAnalysis/wiki/Using-the-Spike-Analysis-Tool#filtering-data
+[RunTool]: https://github.com/LukSullock/SpikeAnalysis/wiki/Using-the-Spike-Analysis-Tool#running-the-tool
+[BatchRun]: https://github.com/LukSullock/SpikeAnalysis/wiki/Using-the-Spike-Analysis-Tool#batch-run
