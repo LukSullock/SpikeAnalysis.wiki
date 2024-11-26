@@ -368,8 +368,158 @@ while x<6:
     x+=1 #x+=1 is the same as writing x=x+1
 ```
   
-Note that if line 4 is not included the condition for the while loop is never met and therefor the loop will run forever. If this happens, you can click on the red square visible in the top right of the console or by pressing ctrl+c.
+**Note that if line 4 is not included the condition for the while loop is never met and therefor the loop will run forever.** If this happens, you can click on the `red square` visible in the top right of the console or by pressing `ctrl+c` (`cmd+c` on Apple computers).
+
+![Screenshot 2024-09-11 204442](https://github.com/user-attachments/assets/f8550815-0ffe-4538-8135-c7be00257619)
+
+Another way to implement a stop in a while is using the `break` statement. This keyword also works for `for` loops. For example:
+```python
+x=1
+while True:
+    print(x)
+    if x==5:
+        break
+    x+=1
+```
+ 
+You can also stop the current iteration while continuing the loop with the `continue` statement. This keyword also works for for loops. For example:
+```python
+x=0
+#This loop will print the sequence 1 2 4 5
+while x<6:
+    x+=1
+    if x==3:
+        continue
+    print(x)
+```
+
+Just like an if statement, the while loop can be combined with the `else` statement as well. However, the difference is that the `else` statement will always be run if the condition for the while loop is met. For example:
+```python
+x=1
+#This loop will print the sequence 1 2 3 4 5. Followed by the text End of the loop
+while x<6
+    print(x)
+    x+=1
+else:
+    print("End of the loop")
+ 
+x=0
+#This loop will only print the sequence 1 2 3 4 5
+while True:
+    x+=1
+    if x==6:
+        break
+   print(x)
+else:
+    print("End of the loop")
+```
+
+### Creating Functions
+Functions are useful when you need to repeatedly call the same set of code in multiple different places. These sets of code are only run when the function is called.
+A function can be created by the `def` keyword, followed by the function name, with the variables in brackets `( )` directly following the name, and a colon `:`. Variables are not mandatory. For example:
+```python
+def my_function():
+    print("Hello World from a function!")
+```
+This has created a function, but it hasn’t done anything yet. To use a function, it needs to be called as follows:
+```python
+def my_function( ):
+    print("Hello World from a function!")
+
+my_function()
+```
+Note that the function needs to be defined first before it can be called.
+Another example of a function with arguments:
+```python
+def my_function(string_argument):
+    print("Hello " + string_argument + "!")
+ 
+my_function("World") #This prints Hello World!
+```
+
+You can add more arguments by separating them with a comma `,`. Note that when calling the function, you need to pass the correct number of arguments to it. You can also assign specific values to specific variables by directly setting them. For example:
+```python
+def my function(arg1, arg2, arg3):
+    print(arg1)
+    print(arg2)
+    print(arg3)
+
+my_function(1,2,3) #this prints 1 2 3
+my_function(arg1=3, arg2=1, 2) #this prints 3 1 2
+my_function(1) #this gives a TypeError. my_function(1,2,3,4) would give a TypeError as well.
+```
+
+When you do not know how many arguments the function will receive, you can use arbitrary arguments with an asterisk `*` followed by the variable name. For example:
+```python
+def my_function(*args):
+    for argument in args:
+        print(argument)
+
+my_function(1,2,3,4,5) #this prints 1 2 3 4 5
+my_function(1) #this prints 1
+my_function("Hello World!") #this prints Hello World!
+```
+
+Arguments can also be assigned a default value when the function is created. This way the argument doesn’t need to be set when the function is called. For example:
+```python
+def my_function(arg1="Hello World!"):
+    print(arg1)
+
+my_function() #this prints Hello World
+my_function(2) #this prints 2
+```
 
 
+### Classes
+Classes are meant to bundle variables and functions together. This is especially useful for GUIs.
+A class can be created by the `class` keyword, followed by the class name, brackets `( )` and a colon `:`. Within the brackets you can add a typing for the class, but this is not important for now. For example:
+```python
+class my_class():
+    x=5
+    def my_function1(arg1):
+        print(arg1)
+
+print(my_class.x)
+my_class.my_function1("Hello World!")
+```
+Running this, will print `5` and `Hello World!` into the console. Variables created starting with `self`. can be used anywhere inside the class.
+A special function you can add to a class is the `__init__` function. This function is run automatically when the class is created, and arguments for the class can be added here. For example:
+```python
+class my_class():
+    def __init__(self, arg1, arg2):
+        self.x=arg1
+        self.y=arg2
+    def my_function1(self):
+        print(self.y)
+ 
+my_created_class=my_class(5, "Hello World")
+print(my_created_class.x)
+my_created_class.my_function1()
+```
+
+### Installing libraries
+New libraries can easily be installed via pip. This command can be used in both spyder console and the Anaconda terminal. When used in the terminal, make sure you have the correct environment activated. An example to install the library `NumPy`:
+```python
+pip install numpy
+```
+
+### Importing libraries
+Libraries contain premade functions and can be imported using the import keyword. A function from a library can be called by `<library name>.<function name>` For example:
+```python
+import random
+print(random.randint(1, 10)) #this prints a random integer from 1 to 10 (including end points)
+```
+
+You can also import specific functions from libraries using the `from` keyword and rename the library name when importing using the `as` keyword. For example:
+```python
+import random as rnd
+from random import randint
+print(rnd.randint(1,10))
+print(randint(1.10))
+```
+
+### Importing data
+
+### Plotting data
 
 # Creating a GUI with PyQt5
