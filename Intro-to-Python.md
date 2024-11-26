@@ -4,6 +4,7 @@ Anaconda Prompt    - A terminal with Conda installed. The terminal will have `(b
 Conda              - A package manager for Python.\
 Directory          - A hierarchical structure of folders.\
 Environment        - \
+File extensions    - \
 GUI                - \
 Keywords           - \
 Libraries          - \
@@ -13,7 +14,7 @@ Python             - \
 Spyder             - \
 Statements         - \
 Terminal           - \
-`Text, code block` - Green text denotes code or text that can be directly copied or viewed. If there is text between `< >`, it should be replaced with the correct variable.\
+`Text, code block` - A code block denotes code or text that can be directly copied or viewed. If there is text or code between `< >`, it should be replaced with the correct variable.\
 UI                 - \
 Variables          - 
 
@@ -519,7 +520,280 @@ print(randint(1.10))
 ```
 
 ### Importing data
+To be able to use data it needs to be imported into python. The most common file types are listed below with examples.
+#### Csv
+```python
+import pandas as pd
+data=pd.read_csv(<path to file>, header=None)
+```
+`<path to file>` must be a string and if you have a header in the csv file, omit the `header` argument. Column names can be added by passing the `names` argument. The argument takes a list of strings, for example `["first", "second", "third"]`. With the `nrows`, `usecols`, and `skiprows` arguments, you can select which rows and columns you want to import.
+
+#### Excel
+```python
+import pandas as pd
+data=pd.read_excel(<path to file>, sheetname="sheet1")
+```
+Importing an excel file is almost the same as importing a csv file, but with the `sheetname` argument, leaving this empty takes the first sheet.
+
+#### Txt
+```python
+import pandas as pd
+data=pd.read_table(<path to file>)
+```
+`<path to file>` must be a string.
+
+#### Wav
+```python
+from scipy.io import wavfile
+samplerate, data = wavfile.read(<path to file>)
+```
+`<path to file>` must be a string.
 
 ### Plotting data
+Plotting can be done using the `plot( )` function inside `matplotlib.pyplot`. This function will draw lines between the given points. The first argument passed through is a list of the x-coordinates of the points and the second argument is a list of the y-coordinates of the points. Not passing any x-coordinates will result in them being set to index numbers, starting at 1. You can plot multiple lines in the same figure by passing multiple sets of coordinates or by calling the `plot( )` again with the second set of coordinates. Other useable arguments include `color`, `linewidth`, `marker`, `markersize`, `line` and `linestyle`. Labels can be set with `plt.xlabel( )` and `plt.ylabel( )`. Legends can be added to any plot with `plt.legend( )`.
+```python
+import matplotlib.pyplot as plt
+
+x1=[0, 3, 5]
+y1=[0, 9, 7]
+x2=[0, 3, 5]
+y2=[5, 7, 3]
+y3=[8, 3, 5, 7, 2]
+
+plt.plot(x1, y1, x2, y2)
+plt.plot(y3)
+plt.title("Example plot")
+plt.xlabel("x-coordinates")
+plt.ylabel("y-coordinates")
+plt.show()
+```
+![Screenshot 2024-10-25 122716](https://github.com/user-attachments/assets/61b4b960-321e-4ef5-97ab-f959db95ef48)
+
+To draw multiple plots in the same window you can use the function `plt.subplot( )`. This function takes three arguments, the first is the number of rows, the second is the number of columns, and the third is in which subplot you will be plotting. `plt.suptitle( )` can be used for a title above all graphs.
+```python
+import matplotlib.pyplot as plt
+
+x1=[0, 3, 5]
+y1=[0, 9, 7]
+x2=[0, 3, 5]
+y2=[5, 7, 3]
+
+plt.subplot(1,2,1)
+plt.plot(x1, y1)
+plt.title("Example plot 1")
+plt.xlabel("x-coordinates 1")
+plt.ylabel("y-coordinates 1")
+plt.subplot(1,2,2)
+plt.plot(x2, y2)
+plt.title("Example plot 2")
+plt.xlabel("x-coordinates 2")
+plt.ylabel("y-coordinates 2")
+plt.show()
+```
+![Screenshot 2024-10-25 123237](https://github.com/user-attachments/assets/309f85c7-b8b2-476c-9a09-8a7a1e4bd117)
+
+To display points, `plt.scatter( )` can be used. Arguments mentioned with the `plot( )` function also work for the `scatter( )` function.
+```python
+import matplotlib.pyplot as plt
+
+xpoints = [0, 3, 5, 2]
+ypoints = [0, 9, 7, 4]
+
+plt.scatter(xpoints, ypoints)
+plt.show()
+```
+![Screenshot 2024-10-25 123737](https://github.com/user-attachments/assets/a3bb4f25-f0d8-4935-9e4b-b9af6b825b8b)
+
+Bar plots can be created using the function `plt.bar( )`.
+```python
+import matplotlib.pyplot as plt
+
+xpoints = ["A", "B", "C", "D"]
+ypoints = [1, 9, 7, 4]
+
+plt.bar(xpoints, ypoints, width=0.5)
+plt.show()
+```
+![Screenshot 2024-10-25 124241](https://github.com/user-attachments/assets/cac25ec4-5324-4ac2-b13f-b8bdff5b210a)
+
+Histograms can be created with the function `plt.hist( )`. You can pass the `bins`, `density`, `color`, and `edgecolor` arguments. `bins` denote the starting and ending points of the individual bars on the x-axis when a `list` is passed, and the width of the bars when a `float` or `int` is passed. `density` will plot the histogram as probabilities if set to `True`. `color` sets the bar colours, and `edgecolor` gives the bars a different colour at their edges.
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+
+x=np.random.normal(10, 2, 1000) #This generates 1000 numbers in a normal distribution centered around 10 with a standard deviation of 2
+
+plt.hist(x)
+plt.show()
+```
+![Screenshot 2024-10-25 124910](https://github.com/user-attachments/assets/7b1882c5-f151-4f9c-95e3-5d6b04de6fb6)
+
 
 # Creating a GUI with PyQt5
+PyQt5 is a library for python which allows you to create GUIs. The main reasons for this library instead of another are that Spyder is build on PyQt5, and PyQt has the Qt Designer app, an interactive tool to create a GUI with drag-and-drop widgets. Alternatives could be toga (beeware) or kivy, both are easier to write in, but do not have a free app to create UIs and are less practical for more complicated GUIs.\
+Qt Designer can be installed via the command `pip install qt5-tools` in the anaconda prompt. It can be started by typing `qt5-tools designer` in the anaconda prompt. An alternative for Windows is to navigate to the `designer.exe` file in the folder with the python environment.
+
+## Creating a GUI
+Creating a GUI window can be done with the following code:
+```python
+from PyQt5.QtWidgets import QApplication, QMainWindow
+import sys
+
+app = QApplication(sys.argv)
+app.setQuitOnLastWindowClosed(True)
+
+ui=QMainWindow()
+
+ui.show()
+sys.exit(app.exec())
+```
+The `QApplication` is PyQt's application handler and holds the event loop, and the `QMainWindow` is the main window of the GUI. `app.exec( )` starts the event loop, so that the GUI will be interactable. The event loop is a chain of interactions that the GUI will need to perform, for example a function that should be ran when a button is pressed. `app.setQuitOnLastWindowClosed` and `sys.exit( )` make sure the event loop stops when all windows of the GUI are closed.\
+Running this code will create a blank window as follows:
+
+![Screenshot 2024-10-21 134953](https://github.com/user-attachments/assets/66c63cad-7795-4a9d-8a0f-905dc07f400c)
+
+It currently holds no UI, which can be created in two ways. The first via the earlier installed Qt Designer, the second is by coding it directly. A combination of both ways tends to be the most efficient.
+
+## Using Qt Designer
+When you open Qt Designer, you will get the following window. Select the type you will need, in this case `MainWindow`, and click `Create`.
+
+![Screenshot 2024-10-23 104222](https://github.com/user-attachments/assets/14e84719-933b-4c10-a1d0-6756016abdaa)
+
+Once created, you will see the following boxes marked:
+1.	In this box you can see the UI of your window. You can change your UI’s size by dragging a corner.
+2.	This is the widget box, here you can see all the available widgets, these can be dragged and dropped onto the UI to place them.
+3.	This is the object inspector, here you can see a tree-style list with all your widgets.
+4.	This is the property editor, here you can see a list with all the properties of the selected widget.
+5.	These icons represent different layouts you can use for your UI
+
+![Screenshot 2024-10-23 104918](https://github.com/user-attachments/assets/b9506e31-e22c-4313-b736-1f03d3fba5d3)
+
+You can now drag some widgets onto your GUI, an overview of the most used widgets with their most used functions is given at the end of this chapter. Once you have placed some widgets, select `centralwidget` in the `Object Inspector`. This allows you to set a layout, with one of the before mentioned buttons.
+
+![Screenshot 2024-10-23 110827](https://github.com/user-attachments/assets/8259df00-e03b-416a-a1e2-d1162c33d568)
+
+Selecting `Lay Out in a Grid` (the icon with the 3 by 3 grid of squares), you will get the following:
+
+![Screenshot 2024-10-23 110952](https://github.com/user-attachments/assets/1dd02dd8-e12a-4eb5-b8d5-3e9a853bf1b9)
+
+If you want everything to be more bunched up, you can use `spacers` by dragging them to the location you wish to take up more space. For example:
+
+![Screenshot 2024-10-23 111135](https://github.com/user-attachments/assets/096dcc1d-f159-4e58-acfe-647a1c0fc7af)
+
+### Using an .ui file directly
+To use this UI, you have a few options, the first one is to save and use the `<filename>.ui` file generated. Saving can be done by clicking on `File` in the top left corner and then clicking on `Save` or `Save as`, or by using the hotkeys. **Make sure the `<filename>.ui` file is in the same file directory as the python script file you will be using to be able to use it.**\
+Using the following code, we now create a main window with the created UI. The ui is named example.ui:
+```python
+from PyQt5.QtWidgets import QApplication, QMainWindow
+from PyQt5 import uic
+import sys
+
+class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        uic.loadUi("example.ui", self)
+
+app = QApplication(sys.argv)
+app.setQuitOnLastWindowClosed(True)
+window=MainWindow()
+window.show()
+sys.exit(app.exec())
+```
+
+### Converting the UI to python code
+An alternative to using the `<filename>.ui` file directly is by converting it to a python script. The easiest way is to click on `Form` in the top left in the Qt Designer, then click on `View Python Code`. You will get the following pop-up window:
+
+![Screenshot 2024-10-23 112141](https://github.com/user-attachments/assets/98f8f1d3-37f6-45bc-9de0-1875c4f232ca)
+
+Right click the code in the preview, click on `Select All` or select the part you want to copy, then right click again and click on `Copy`. **Don't use the short cut since you will be copying the xml code instead of the python code that way.** Paste the copied code in a python script and save it. **Again make sure the script is in the same folder as your python script.** You can also convert your `<filename>.ui` file to a python script with the following command: `pyuic5 mainwindow.ui -o MainWindow.py`, replace `mainwindow.ui` with the name of your `<filename>.ui` file and `MainWindow.py` with how you want your python script to be called, make sure to keep the extensions. This command needs to be typed into the Anaconda prompt in the directory where your `<filename>.ui` file is located. To load the UI, we can use the following code:
+```python
+from PyQt5.QtWidgets import QApplication, QMainWindow
+import sys
+from exampleui import Ui_MainWindow
+
+class MainWindow(QMainWindow, Ui_MainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setupUi(self)
+
+app = QApplication(sys.argv)
+app.setQuitOnLastWindowClosed(True)
+window=MainWindow()
+window.show()
+sys.exit(app.exec())
+```
+
+### Connecting functions to buttons
+To add functionality to your widgets, you can attach function to them, for example with a button you can use `self.pushButton.clicked.connect(self.button_pressed)` to run the function `button_pressed` when the button is pressed. For example:
+ ```python
+from PyQt5.QtWidgets import QApplication, QMainWindow
+import sys
+from exampleui import Ui_MainWindow
+
+
+class MainWindow(QMainWindow, Ui_MainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setupUi(self)
+        self.pushButton.clicked.connect(self.button_pressed)
+    
+    def button_pressed(self):
+        print("Hello World!")
+
+app = QApplication(sys.argv)
+app.setQuitOnLastWindowClosed(True)
+window=MainWindow()
+window.show()
+sys.exit(app.exec())
+```
+If you have converted the UI to python code, you can also edit the UI code, although this is only recommended if you know what you are doing.
+
+### QtWidgets
+The most used widgets with their most used functions are listed below. More details and functions can be found in their respective documentations. All widgets can be disabled with `.setEnabled(False)` and can be reenabled with `.setEnabled(True)`. Tooltips can be set for a widget with `.setToolTip(<tooltip>)`. A tooltip is a pop-up text box when you hover over the widget The functions starting with a dot `.` denote that the function should be used as additive to the widget they are to be used for. To set a tooltip for a button for example:
+```python
+button=QPushButton("Hover over me!")
+button.setToolTip("Hello World!")
+```
+
+#### QCheckBox
+`QCheckBox( )` gives a checkable option button. This can be bistate (checked/unchecked or tristate (checked/partially checked/unchecked). Tristate can be enabled with `.setTristate( )`, `.setCheckState( )` can be used to set the tristate and the `.checkState( )` can be used to get the state. `.setChecked( )` can be used to set the bistate of the checkbox, and the current state can be received with `.isChecked( )`. To send a signal if the state is changed, `.stateChanged( )` can be used.
+
+#### QComboBox
+`QComboBox( )` gives a dropdown list of options. Items can be added per item with `.addItem( )` or per list with `.addItems( )`. The currently selected item’s index can be retrieved with `.currentIndex( )` and the current text can be retrieved with `.currentText( )`. The selected text can be made editable with `.setEditable( )`. To send a signal if the item is changed, the signals `.currentIndexChanged( )` and `.currentTextChanged( )` can be used. To send a signal when the dropdown menu is activated, `.activated( )` can be used.
+
+#### QLabel
+`QLabel( )` is used for displaying text or images. Text can be set with `.setText( )`. The font can be changed with `.setfont( )` and the text alignment can be set with `.setAlignment( )`. An image can be set with `.setPixMap( )` (must be a `QPixmap( )`), and a movie can be set with `.setMovie( )` (must be a `QMovie( )`). Content can be set to scale with the label with `.setScaledContents( )`.\
+`QPixmaps` can be created by passing an image to `QPixmap( )` and a `QMovie` can be created by passing a gif to `QMovie( )`.
+
+#### QLineEdit
+`QLineEdit( )` allows users to write a single line of text. The maximum length can be set with `.setMaxLength( )`. Text can be set with `.setText( )` and retrieved with `.text( )`. To send a signal when the text has been edited `.textEdited( )` can be used. To send a signal when the user has pressed on the return key or has clicked somewhere else in the GUI, `.editingFinished( )` can be used. A placeholder text can be set with `.setPlaceholderText( )`. Placeholder text appears when the `QLineEdit` is empty.
+
+#### QListWidget
+`QListWidget( )` is used for displaying a list of items. Single items can be added using `.addItem( )` or `.insertItem( )` and multiple items can be added using `.addItems( )` or `.insertItems( )`. An item can be removed with `.takeItem( )` and the currently selected item can be retrieved with `.currentItem( )`. Different selection modes can be set with `.setSelectionMode( )`. To send a signal when the selected item changes, `.currentItemChanged( )` can be used.
+
+#### QPushButton
+`QPushButton( )` is a button. The text on a button can be set with `.setText( )` and an icon can be set with `.setIcon( )`. To send a signal when the button is pressed, `.clicked( )` can be used.
+
+#### QRadioButton
+`QRadioButton( )`s are mutually exclusive bistate checkboxes. You can use `.isChecked( )` to retrieve the checked state of the radiobutton, and the state can be set with `.setChecked( )`. The text and icon can be set with `.setText( )` and `.setIcon( )` respectively. To send a signal when the radiobutton is pressed, `.clicked( )` can be used.
+
+#### QSlider
+`QSlider( )` is used to control a bounded value. The minimum and maximum can be set with `.setMinimum( )` and `.setMaximum( )` respectively, and the step size can be set with `.setSingleStep( )`. The value can be set with `.setValue( )`. The position and number of ticks can be set with `.setTickPosition( )` and `.setTickInterval( )` respectively. To send a signal when the slider is pressed, `.sliderPressed( )` can be used, when the slider is moved, `.sliderMoved( )` can be used, and when the value is changed, `.valueChanged( )` can be used.
+
+#### QSpinBox
+`QSpinBox( )` is used to select between a fixed of numbers of values. `QDoubleSpinBox( )` can be used for decimal numbers. The minimum and maximum can be set with `.setMinimum( )` and `.setMaximum( )` respectively, or at same time with `.setRange( )`. A prefix and suffix can be set with `.setPrefix( )` and `.setSuffix( )` respectively. The value can be set with `.setValue( )` and retrieved as integer or float with `.value( )` or as text with `.text( )`. To send a signal when the value or text is changed, `.valueChanged( )` and `.textChanged( )` can be used respectively.
+
+#### QTextEdit
+`QTextEdit( )` is a multiline text input widget. Text can be set `.setPlainText( )` or inserted with `.insertPlainText( )`, and can be retrieved with `.toPlainText( )`. To send a signal when the text has been changed, `.textChanged( )` can be used.
+
+#### QSpacerItem
+`QSpacerItem( )`s are items used to space out things. The size can be set with `.changeSize( )`. The size policy can be set with `.sizePolicy( )`, this can be `QSizePolicy.Fixed`, `QSizePolicy.Minimum`, `QSizePolicy.Maximum`, `QSizePolicy.Preferred`, `QSizePolicy.Expanding`, `QSizePolicy.MinimumExpanding`, or `QSizePolicy.Ignored`.
+
+#### QStackedWidget
+`QStackedWidget( )` is used when you want multiple pages in the same window that are not directly navigable by the user. Pages can be added with `.addWidget( )` or `.insertWidget( )` and can be removed with `.removeWidget( )`. These can be navigated with `.setCurrentIndex( )`.
+
+#### QTabWidget
+`QTabWidget( )` is used when you want multiple user navigable pages in the same window. Pages can be added with `.addTab( )` or `.insertTab( )`. They can be navigated using `.setCurrentIndex( )`. To send a signal when the tab is changed, `.currentChanged( )` can be used. Tabs can be enabled or disabled with `.setTabEnabled( )`.
+
+
+
