@@ -23,3 +23,11 @@ Once the channels are selected, and the thresholds and time intervals are filled
 5. Interspike Interval: An histogram showing intervals between peaks.
 
 6. Amplitude distribution: An histogram showing the amplitudes of found peaks.
+
+# Recording data
+
+# Filtering data
+
+# Running the tool
+
+# Batch run
