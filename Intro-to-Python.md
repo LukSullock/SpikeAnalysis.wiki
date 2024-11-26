@@ -1,6 +1,4 @@
 
-# Contents
-
 # Definitions
 
 # Installing Python
