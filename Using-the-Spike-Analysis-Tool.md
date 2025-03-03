@@ -30,13 +30,25 @@ In the Data selection tab, the marker time stamps can be viewed per marker ident
 Data can be saved by pressing the "Save data" button. This will by default append _datasel to the filename of the imported data file.
 
 # Spike sorting
+### include picture ###
+Spike sorting is done via amplitude thresholds, a cut-off threshold and a proportional lower threshold which needs to be crossed before the tool starts searching for a new spike. There can be any number of thresholds, both negative and positive, and a single cut-off threshold. Spike sorting will result in two plots, both of which show the data, the markers and the spike sorting data. The first plot shows the location with a dot marking a spike above the data, and the second plot on the spike itself. Every cluster has their own colour, which are denoted as a legend in the first plot. Spike sorting data can be saved or exported as a .csv file. Exporting only includes spike timestamps per cluster, and information about the data file.
 
 # Average waveforms
+### include picture ###
+Average waveform plots are generated per cluster per channel when pressing the "Average Waveforms" button. Each plot includes the average of all the waveforms in red, and the standard deviation in orange.
 
 # Interspike intervals
+### include picture ###
+The "Interspike interval" button generates a single plot containing the normalised distribution of intervals on a log scale for each cluster in their own colour. Values are normalised to the whole data set.
 
 # Amplitude distribution
+### include picture ###
+The "Amplitude distribution" button generates a single plot containing the normalised distribution of amplitudes for each cluster in their own colour. Values are normalised to the whole data set.
 
 # Auto-correlation
+### include picture ###
+Auto-correlogram plots are generated per cluster per channel when pressing the "Auto-correlation" button. The time window can be edited, and defaults to 2 seconds. The number of spikes at time 0 are set to 0 to make plots more readable, and the total number of spikes is displayed in the plot. Data is clustered per millisecond.
 
 # Cross-correlation
+### include picture ###
+The "Cross-correlation" button generates a plot with the cross-correlation of the selected clusters and/or markers. The time window can be edited and defaults to 2 seconds. Data is clustered per millisecond.
