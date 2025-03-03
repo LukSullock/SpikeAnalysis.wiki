@@ -32,5 +32,10 @@
 [PrepData]: https://github.com/LukSullock/SpikeAnalysis/wiki/Using-the-Spike-Analysis-Tool#preparing-data-files
 [ImpData]: https://github.com/LukSullock/SpikeAnalysis/wiki/Using-the-Spike-Analysis-Tool#importing-data-files
 [FiltData]: https://github.com/LukSullock/SpikeAnalysis/wiki/Using-the-Spike-Analysis-Tool#filtering-data
-[RunTool]: https://github.com/LukSullock/SpikeAnalysis/wiki/Using-the-Spike-Analysis-Tool#running-the-tool
-[BatchRun]: https://github.com/LukSullock/SpikeAnalysis/wiki/Using-the-Spike-Analysis-Tool#batch-run
+[DataSel]: 
+[SpikeSort]: 
+[AvgWave]: 
+[ISI]: 
+[AmpDis]: 
+[AutoCorr]: 
+[CrossCorr]: 
