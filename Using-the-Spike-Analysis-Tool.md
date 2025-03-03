@@ -3,25 +3,40 @@ The tool can be used by placing all your datafiles in the data folder located wi
  - Audio file: example.wav
  - Marker file: example-events.txt  
   
-Sample data can be found in the saved folder.
+The marker file should be a comma separated list of the marker identifier and the time stamp.
 
-# Recording data
-
+All plots have their own toolbar, which can be used to zoom, pan, configure subplots and subplot axes, and to save the plot.  
 # Importing data files
-Data can be imported by selecting the file within the tool. This will automatically create a whole recording plot. The vertical lines in this plot denote the marker locations. Next to the button to plot the thresholds and time intervals, a list is now visible with all the marker keys and their timestamps.  
+### include picture ###
+Data can be imported by selecting the file within the tool. When using the button for this instead of the option in the Menu, this will automatically create plots in the Import data, Filter data, and Data selection tab. Marker files with the correct name are imported automatically, but they can be loaded manually by pressing the button for that in either the Import data or Data selection tab. When importing a .npz, plots in the Spike sorting tab will be created automatically as well, if the data contains spike sorting data.  
+Additionally, importing data will result in some file information to be displayed. Namely, the filename, the shape of the data, the framerate, the data type, the signal to noise ratio (SNR), if there are markers loaded, and the identifier.  
+ - Filename: name of the file imported
+ - Data shape: (rows, columns) of the data, the rows should be the amount of channels, and the columns the datapoints per channel
+ - Framerate: framerate in samples per second, can be edited from the GUI
+ - Data type: type of the data, for files saved with the Spike Analysis Tool, this is SpikerBox
+ - SNR: calculated signal to noise ratio per channel. Ranges from 0 to 1, higher values denote a better signal.
+ - Markers: states if markers are loaded or not. Marker time stamps per identifier can be viewed in the Data selection tab.
+ - Identifier: identifier of the subject from which the data originated, can be edited in the GUI
 
 # Filtering data
+### include picture ###
+In the Filter data tab, there will be two plots shown after data has been imported, one showing the raw data, and the other shows the Fast Fourier Transform (FFT).  
+Filters can be set in the upper left of the tab, and selecting both High pass and Low pass, will result in a Band pass filter. The filters have a MATLAB-style IIR filter design. The orders used for the filters is the 2nd order, and the quality for the notch filter is set to 30. Pressing the button "View filtered data" will show two new plots below the already present plots. One with the filtered signal, and the other with the filtered FFT. Pressing the button "Apply filters" will apply the filters to the imported data.  
+Data can be saved by pressing the "Save data" button. This will by default append _filt to the filename of the imported data file.
 
-# Running the tool
-After the data is imported and filtered, you can set thresholds and time frames. Pressing the button to set the thresholds and time frames will plot them in the whole recording plot that was last selected. For example:
-<img width="1280" alt="Screenshot 2024-10-31 155820" src="https://github.com/user-attachments/assets/c84e349b-6c52-4676-b5bc-eba5585dec2c">
-The horizontal lines denote the thresholds, and the red boxes signify the areas of the cut-off threshold and the area outside the chosen time frames.\
-Once the channels are selected, and the thresholds and time intervals are filled in, you can select which plots you want to make. Selecting the `Select all` option will select or unselect all options. The available plots are:
-1. Raw Recording: A plot of the raw data, without markers, thresholds and time frames.
-2. Selected time frames: A plot of the data within the selected time frames, including markers and thresholds.
-3. Spike Sorting: A plot showing the data within the selected time frames, including the cut-off threshold, and a row of dots for every cluster denoting the found peaks locations.
-4. Average Waveform: multiple plots, one for every cluster in every channel. Every plot shows the average waveform for it's cluster in it's channel, from -5ms relative to the peak to +10ms relative to the peak.
-5. Interspike Interval: An histogram showing intervals between peaks.
-6. Amplitude distribution: An histogram showing the amplitudes of found peaks.
+# Data selection
+### include picture ###
+In the Data selection tab, the marker time stamps can be viewed per marker identifier. A plot shows the data signal, with the markers. Different marker groups have different colours. Data selection can be done via time frames and channels. Time frames are applied to all selected channels. Setting no time frames will default to the entire recording. Pressing the button "View data selection", will show a preview of the data selected in the plot. Applying the data selection to the data can be done by pressing the "Apply data selection" button.  
+Data can be saved by pressing the "Save data" button. This will by default append _datasel to the filename of the imported data file.
 
-# Batch run
+# Spike sorting
+
+# Average waveforms
+
+# Interspike intervals
+
+# Amplitude distribution
+
+# Auto-correlation
+
+# Cross-correlation
