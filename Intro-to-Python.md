@@ -3,20 +3,22 @@
 Anaconda Prompt    - A terminal with Conda installed. The terminal will have `(base)` before the directory path.\
 Conda              - A package manager for Python.\
 Directory          - A hierarchical structure of folders.\
-Environment        - \
-File extensions    - \
-GUI                - \
-Keywords           - \
-Libraries          - \
-IDE                - \
-Packages           - \
-Python             - \
-Spyder             - \
-Statements         - \
-Terminal           - \
+Environment        - A bundle of packages.\
+File extensions    - Denotes what type of file it is. By default these are not visible on windows.\
+Function           - Written code designed to handle a specific task.\
+GUI                - Graphical User Interface. An interface with visual indicators to manage interactions.\
+Keywords           - Keywords with specific functions in Python code.\
+Library            - A bundle of Python functions.\
+Module             - A Python file meant to be imported in another file.\
+IDE                - Integrated Development Environment. A software application meant to help with coding.\
+Packages           - A bundle of Python modules.\
+Python             - A general purpose high-level programming language aimed at readability.\
+Spyder             - PyQt based IDE\
+Statements         - Python instructions with a specific task.\
+Terminal           - A text based window. Used to write and execute commands, and view outputs.\
 `Text, code block` - A code block denotes code or text that can be directly copied or viewed. If there is text or code between `< >`, it should be replaced with the correct variable.\
-UI                 - \
-Variables          - 
+UI                 - User Interface. The appearance of a GUI.\
+Variables          - Containers for storing data values.
 
 # Installing Python
 ## Install Conda
