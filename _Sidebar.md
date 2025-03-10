@@ -3,7 +3,7 @@
   * [Installing Python][InstallPy]
   * [Using Python in Spyder][UsePy]
   * [Creating a GUI with PyQt5][PyQt]
-* [Using the Spike Analysis Tool][UsingTool]
+* [Functions of the Spike Analysis Tool][UsingTool]
   * [Preparing data files][PrepData]
   * [Importing data files][ImpData]
   * [Filtering data][FiltData]
@@ -14,6 +14,7 @@
   * [Amplitude distribution][AmpDis]
   * [Auto-correlation][AutoCorr]
   * [Cross-correlation][CrossCorr]
+* [Spike Analysis Tool walkthrough][walkthrough]
 
 [PythonIntro]: https://github.com/LukSullock/SpikeAnalysis/wiki/Intro-to-Python
 [Defs]: https://github.com/LukSullock/SpikeAnalysis/wiki/Intro-to-Python#definitions
@@ -32,3 +33,5 @@
 [AmpDis]: https://github.com/LukSullock/SpikeAnalysis/wiki/Using-the-Spike-Analysis-Tool#amplitude-distribution
 [AutoCorr]: https://github.com/LukSullock/SpikeAnalysis/wiki/Using-the-Spike-Analysis-Tool#auto-correlation
 [CrossCorr]: https://github.com/LukSullock/SpikeAnalysis/wiki/Using-the-Spike-Analysis-Tool#cross-correlation
+
+[walkthrough]: https://github.com/LukSullock/SpikeAnalysis/wiki/Spike-Analysis-Tool-walkthrough
