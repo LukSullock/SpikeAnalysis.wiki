@@ -11,8 +11,6 @@ After downloading the program, it should be extracted by right clicking on the z
 3. Select the dataset and click on 'Open'. Importing the grasshopper dataset will result in the following data to appear.
     - You can save a plot as an image by clicking on the save icon located above a plot. This will save the plot as it is shown currently.
 
-    ---Note that there is currently a bug in the software causing the first and second channels to swap---
-
 
 ![Screenshot 2025-06-20 210133](https://github.com/user-attachments/assets/e20f0f10-3088-4754-925d-5b6816e740ba)
 
@@ -60,7 +58,7 @@ Going to the 'Data selection' tab, you get the following screen:
 
 ![Screenshot 2025-06-22 164211](https://github.com/user-attachments/assets/7beff731-1c92-4a9f-a79d-93285bb547cf)
 
-In the lower left area, you can select the time frames. Additional time frames can be added by clicking on the '+' and the latest time frame can be removed by clicking on the '-'. In the area to the right, you can select the Channels, by default all channels are selected. If there are any markers imported, they will appear as the marker name with a list of timestamps after it in the 'Marker list area'. This dataset has no corresponding markers, but markers can be imported manually by clicking on the 'Load markers' button beneath the area. Above these areas, the data is displayed. If you applied filters, this will be the filtered data, otherwise the raw data. If markers are imported, they will show up as vertical lines. Different marker names will have different colours. Channel selection is generally done if you want to focus on a specific channel. For the grasshopper dataset, the focus will be on channel 1, since this is the channel that measured the ocular nerve. Time frames are generally used to exclude artifacts or focus on the time window in which the experiment was done. As discussed earlier, artifacts appear around 26.7 seconds in the dataset, so a selection from 0 to 26.65 seconds will be made to include as much of the experimental data as possible.
+In the lower left area, you can select the time frames. Additional time frames can be added by clicking on the '+' and the latest time frame can be removed by clicking on the '-'. In the area to the right, you can select the Channels, by default all channels are selected. If there are any markers imported, they will appear as the marker name with a list of timestamps after it in the 'Marker list area'. This dataset has no corresponding markers, but markers can be imported manually by clicking on the 'Load markers' button beneath the area. Above these areas, the data is displayed. If you applied filters, this will be the filtered data, otherwise the raw data. If markers are imported, they will show up as vertical lines. Different marker names will have different colours. Channel selection is generally done if you want to focus on a specific channel. For the grasshopper dataset, the focus will be on channel 1. Time frames are generally used to exclude artifacts or focus on the time window in which the experiment was done. As discussed earlier, artifacts appear around 26.7 seconds in the dataset, so a selection from 0 to 26.65 seconds will be made to include as much of the experimental data as possible.
 
 1. Decide if data selection is necessary, it generally used to exclude artifacts, or focus on specific parts of the data.
    - For the grasshopper dataset, a selection will be made from 0 to 26.65 seconds on channel 1.
