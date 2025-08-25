@@ -22,6 +22,7 @@
   * [Sorting spikes][WalkSort]
   * [Cross-correlation][WalkCross]
 * [Adding functionalities to the Spike Analysis Tool][ToolAdd]
+  * [Code structure][CodeStruc]
   * [Adding GUI elements][GUIAdd]
   * [Adding functions][FuncAdd]
   * [Connecting functions to GUI elements][FuncConnect]
@@ -53,6 +54,7 @@
 [WalkCross]: https://github.com/LukSullock/SpikeAnalysis/wiki/Spike-Analysis-Tool-walkthrough#cross-correlation
 
 [ToolAdd]: https://github.com/LukSullock/SpikeAnalysis/wiki/Adding-functionalities-to-the-Spike-Analysis-Tool
+[CodeStruc]: https://github.com/LukSullock/SpikeAnalysis/wiki/Adding-functionalities-to-the-Spike-Analysis-Tool#code-structure
 [GUIAdd]: https://github.com/LukSullock/SpikeAnalysis/wiki/Adding-functionalities-to-the-Spike-Analysis-Tool#adding-gui-elements
 [FuncAdd]: https://github.com/LukSullock/SpikeAnalysis/wiki/Adding-functionalities-to-the-Spike-Analysis-Tool#adding-functions
 [FuncConnect]: https://github.com/LukSullock/SpikeAnalysis/wiki/Adding-functionalities-to-the-Spike-Analysis-Tool#connecting-functions-to-gui-elements
