@@ -14,7 +14,17 @@
   * [Amplitude distribution][AmpDis]
   * [Auto-correlation][AutoCorr]
   * [Cross-correlation][CrossCorr]
-* [Spike Analysis Tool walkthrough][walkthrough]
+* [Spike Analysis Tool walkthrough][Walkthrough]
+  * [Opening the program][WalkOpen]
+  * [Importing data][WalkImp]
+  * [Filtering data][WalkFilt]
+  * [Selecting data][WalkSel]
+  * [Sorting spikes][WalkSort]
+  * [Cross-correlation][WalkCross]
+* [Adding functionalities to the Spike Analysis Tool][ToolAdd]
+  * [Adding GUI elements][GUIAdd]
+  * [Adding functions][FuncAdd]
+  * [Connecting functions to GUI elements][FuncConnect]
 
 [PythonIntro]: https://github.com/LukSullock/SpikeAnalysis/wiki/Intro-to-Python
 [Defs]: https://github.com/LukSullock/SpikeAnalysis/wiki/Intro-to-Python#definitions
@@ -34,4 +44,15 @@
 [AutoCorr]: https://github.com/LukSullock/SpikeAnalysis/wiki/Using-the-Spike-Analysis-Tool#auto-correlation
 [CrossCorr]: https://github.com/LukSullock/SpikeAnalysis/wiki/Using-the-Spike-Analysis-Tool#cross-correlation
 
-[walkthrough]: https://github.com/LukSullock/SpikeAnalysis/wiki/Spike-Analysis-Tool-walkthrough
+[Walkthrough]: https://github.com/LukSullock/SpikeAnalysis/wiki/Spike-Analysis-Tool-walkthrough
+[WalkOpen]: https://github.com/LukSullock/SpikeAnalysis/wiki/Spike-Analysis-Tool-walkthrough#opening-the-program
+[WalkImp]: https://github.com/LukSullock/SpikeAnalysis/wiki/Spike-Analysis-Tool-walkthrough#importing-data
+[WalkFilt]: https://github.com/LukSullock/SpikeAnalysis/wiki/Spike-Analysis-Tool-walkthrough#filtering-data
+[WalkSel]: https://github.com/LukSullock/SpikeAnalysis/wiki/Spike-Analysis-Tool-walkthrough#selecting-data
+[WalkSort]: https://github.com/LukSullock/SpikeAnalysis/wiki/Spike-Analysis-Tool-walkthrough#sorting-spikes
+[WalkCross]: https://github.com/LukSullock/SpikeAnalysis/wiki/Spike-Analysis-Tool-walkthrough#cross-correlation
+
+[ToolAdd]: https://github.com/LukSullock/SpikeAnalysis/wiki/Adding-functionalities-to-the-Spike-Analysis-Tool
+[GUIAdd]: https://github.com/LukSullock/SpikeAnalysis/wiki/Adding-functionalities-to-the-Spike-Analysis-Tool#adding-gui-elements
+[FuncAdd]: https://github.com/LukSullock/SpikeAnalysis/wiki/Adding-functionalities-to-the-Spike-Analysis-Tool#adding-functions
+[FuncConnect]: https://github.com/LukSullock/SpikeAnalysis/wiki/Adding-functionalities-to-the-Spike-Analysis-Tool#connecting-functions-to-gui-elements
