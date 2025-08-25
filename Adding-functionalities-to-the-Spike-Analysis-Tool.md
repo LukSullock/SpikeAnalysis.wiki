@@ -4,6 +4,7 @@
 This is a guide intended to show how you can add functionalities to the Spike Analysis Tool.
 
 
+## Code structure
 The code is structured in a way to make it easier to add new functionalities to the tool. This structure consists out of a main file that acts as an overarching loop, named main.py and is located in the main folder. This file is used to run the program and it should not be necessary to edit this file. The other files are located in the modules subfolder, which contains the GUI and the analysis subfolders. Within the analysis subfolder, the file SpikeFunctions.py can be found. This file contains the functions that directly import or modify the neurophysiology data. Located within the GUI subfolder are the Python files GUIFunctions.py, GUIMain.py, QtMplCanvas.py and Ui_SpikeAnalysis.py.
 * GUIFunctions.py contains functions that control the plotting of the data and call the analysis functions.
 * GUIMain.py contains the GUI class and the function to launch the GUI. The GUI class contains all the variables which hold the imported data and the functions controlling the base functionalities of the GUI.
