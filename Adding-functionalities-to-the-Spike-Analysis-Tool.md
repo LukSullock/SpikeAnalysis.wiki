@@ -73,7 +73,8 @@ For file selection, the easiest way is to add a dynamic row of checkboxes. Each 
 For the Cross-correlation, the parameters are a bit problematic. The main reason for this is that the parameters require the cluster names that are to be compared to each other. The problem arises in that the program needs to have the data imported to be able to know which clusters are available. Solutions to this could be:\
 1. Import every dataset one by one.\
 2. Have the user type in the cluster name.\
-3. Iterate over all possible combination of cluster when running the batch analysis.\
+3. Iterate over all possible combination of cluster when running the batch analysis.
+
 The downsides to these solutions are that with solution 1, it will significantly slow down the program when there are a lot of files. For solution 2, the problem is that it will be very prone to typing mistakes. And for solution 3 is that it will perform a lot of unnecessary analyses, which slows down the program, and produces a lot of unnecessary graphs.\
 For this example we will go with solution 1, and make it so that this update only happens when the button for updating the file list is pressed.
 
