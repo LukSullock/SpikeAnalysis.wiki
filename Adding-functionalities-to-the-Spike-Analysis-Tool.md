@@ -11,30 +11,94 @@ The code is structured in a way to make it easier to add new functionalities to 
 * QtMplCanvas.py contains two classes which create a custom widget. This file should not be edited.
 * Ui_SpikeAnalysis.py contains a class for the UI of the GUI.
 
-Within all these files is a hierarchy that should be kept for easier modifications and reducing the amount of bugs. At the top of the hierarchy is the main.py file. Below this is the file GUIMain.py, which is followed by the files Ui_SpikeAnalysis.py and GUIFunctions.py on the next layer. Ui_SpikeAnalysis.py is followed by QtMplCanvas.py and GUIFunctions.py is followed by SpikeFunctions.py.
+Within all these files is a hierarchy that should be kept. A file higher in the hierarchy only imports functions from the files directly below it, this is for easier modifications and reducing the amount of bugs. At the top of the hierarchy is the main.py file. Below this is the file GUIMain.py, which is followed by the files Ui_SpikeAnalysis.py and GUIFunctions.py on the next layer. Ui_SpikeAnalysis.py is followed by QtMplCanvas.py and GUIFunctions.py is followed by SpikeFunctions.py.
 
---Image--
+<img width="650" height="695" alt="Screenshot 2025-08-30 165558" src="https://github.com/user-attachments/assets/bf4b2d0c-6ad8-4e08-b6c8-eef7e84314f5" />
+
 
 
 ## Adding GUI elements
-GUI elements can be added via either code or the Qt Designer app, see [Creating a GUI with PyQt5][PyQt] for how to install and use the Qt Designer app and for how to create a GUI via code.
+GUI elements can be added via either code or the Qt Designer app, see [Creating a GUI with PyQt5][PyQt] for how to install and use the Qt Designer app and for how to create a GUI via code. UI elements are generally added within the Ui_SpikeAnalysis.py file. An exception is when a part is required to be dynamic without a default state. In the case of that exception, the code for adding to the UI should be in either GUIMain.py or GUIFunctions.py, wherever it fits the best.
 
-When using the Qt Designer app, you will get a full file complete with imports. However, the imports in the Ui_SpikeAnalysis.py file have been modified and some code has been added that allows the file to be ran standalone so that you can make sure that the UI looks as intended. This means that when copying the modified UI code, only the class itself should be copied and overwritten into Ui_SpikeAnalysis.py. The imports and a few lines of code at the end of the file should be left intact.
+When using the Qt Designer app, you will get a full file, complete with imports. However, the imports in the Ui_SpikeAnalysis.py file have been modified and some code has been added that allows the file to be ran standalone so that you can make sure that the UI looks as intended. This means that when copying the modified UI code, only the class itself should be copied and overwritten into Ui_SpikeAnalysis.py. The imports and a few lines of code at the end of the file should be left intact, with only the imports being edited if there are more or less imports required by edits to the UI.
 
---Code snippets--
 
---Batch analysis example--
+The default code for the imports:
+
+    from PyQt5.QtCore import (QCoreApplication, QMetaObject, QRect)
+    from PyQt5.QtWidgets import (QApplication, QCheckBox, QComboBox, QDoubleSpinBox,
+        QFormLayout, QGridLayout, QLabel, QLineEdit,
+        QMainWindow, QMenu, QMenuBar, QPushButton,
+        QScrollArea, QSizePolicy, QSpacerItem, QSpinBox,
+        QTabWidget, QVBoxLayout, QWidget, QAction)
+    if __name__=="__main__":
+        import os
+        import sys
+        curdir=os.path.dirname(os.path.abspath(__file__))
+        pardir=os.path.dirname(os.path.dirname(curdir))
+        sys.path.append(pardir)
+    from modules.GUI.QtMplCanvas import QtCanvas
+
+
+The code at the end of the file:
+
+    if __name__=="__main__":
+        app=QApplication(sys.argv)
+        Main=QMainWindow()
+        ui=Ui_MainWindow()
+        ui.setupUi(Main)
+        Main.show()
+        sys.exit(app.exec())
+
+
+#### Batch analysis feature example
+As an example, a batch analysis feature will be added to the Spike Analysis Tool in this guide. For the UI part this will be pretty straightforward.
+
+
+To add a new feature, we first add another tab. This is easily done within the Qt Designer app by first opening the UiSpikeSorter.ui file. In the Object Inspector in the top right, look for the tabWidget object. Then click on it.
+
+<img width="1280" height="690" alt="Screenshot 2025-08-30 173501" src="https://github.com/user-attachments/assets/7c4ac58e-d31c-4aba-b0d5-6f6069c8ee24" />
+
+First, in the created UI, select the tab before or after which you want to insert the new tab. In this case we will place it after the Spike sorting tab. Then right click on the tabWidget object in the Object Inspector, and hover your mouse over Insert Page. Then click on After Current Page.
+
+<img width="1280" height="690" alt="Screenshot 2025-08-30 173850" src="https://github.com/user-attachments/assets/9b38711a-cddb-4117-8eb2-ee3cacf30dda" />
+
+This will create a new blank page. In the Object Inspector, this will create a new object under the tabWidget object named tab. Double clicking on it allows you to set the object name, which makes it easier to find it within the code. For this example it has been renamed to Tab_BatchAnalysis. To change the tab name from Page to Batch Analysis, click on the Page tab, then in the Property Editor, located below the Object Inspector, as indicated with 2, scroll down until you find the currentTabText option, as indicated with 3. Click on Page in the Propery Editor and then rename the tab to Batch Analysis.
+
+<img width="1280" height="690" alt="Screenshot 2025-08-30 175426" src="https://github.com/user-attachments/assets/4afd408f-c7cc-4fac-a92e-a1225c2c29ad" />
+
+Before creating the UI for the new feature, the requirements for the new feature should be thought out. For a batch analysis, we want to be able to do several things. Firstly is selecting the files we want to analyse, secondly is selecting which analyses will be performed, and lastly is to set the parameters for the analyses. Since files need to be visually inspected up until at least Spike Sorting, we don't have to include Spike Sorting and earlier analysis tools into the batch analysis, only those that come after Spike Sorting. Which includes Average Waveform, Interspike Interval, Amplitude Distribution, Auto-correlation and Cross-correlation. From these, the only ones that have parameters to be set are Auto-correlation Cross-correlation.
+
+For file selection, the easiest way is to add a dynamic row of checkboxes. Each checkbox is for each detected file within the data subfolder and a button should be added to update this list. The analyses to be performed can then be added as columns of checkboxes. For this example we will keep it relatively simple and have it so that the column headers will be the checkboxes, while the intersections of rows and columns will be the input fields for parameters.\
+For the Cross-correlation, the parameters are a bit problematic. The main reason for this is that the parameters require the cluster names that are to be compared to each other. The problem arises in that the program needs to have the data imported to be able to know which clusters are available. Solutions to this could be:\
+1. Import every dataset one by one.\
+2. Have the user type in the cluster name.\
+3. Iterate over all possible combination of cluster when running the batch analysis.\
+The downsides to these solutions are that with solution 1, it will significantly slow down the program when there are a lot of files. For solution 2, the problem is that it will be very prone to typing mistakes. And for solution 3 is that it will perform a lot of unnecessary analyses, which slows down the program, and produces a lot of unnecessary graphs.\
+For this example we will go with solution 1, and make it so that this update only happens when the button for updating the file list is pressed.
+
+To summarise, what we want is for a dynamic row of checkboxes for file selection, where the column headers are checkboxes for analysis selection. There are 5 analyses that we want to include in the selection and the intersections will be for setting parameters. We will also need to add a button to update the file list.\
+Knowing this, it is time to create the UI for the Batch Analysis. To begin, drag the widgets needed from the Widget Box on the left, indicated with 1, to their approximate location. The widgets for the rows will not be added yet, since the default will be 0 rows. The addition and deletion of rows will be performed via code in a later chapter of this guide. Then add a Vertical Spacer to the bottom.\
+Lastly, give the widgets proper object names, and appearance names. Appearance names for push buttons and checkboxes can be set by double clicking on the widget.\
+After all the object and appearance names have been set, click on the Batch Analysis tab, indicated with 4, then click on the 3x3 grid in the toolbar, indicated with 5. This will organise the widgets in the tab into a grid.
+
+Note that all the widgets should be dragged within the appropriate area, outlined in blue!
+
+<img width="1280" height="690" alt="Screenshot 2025-08-30 184726" src="https://github.com/user-attachments/assets/97faed03-b4ca-4fdd-a242-22740587354d" />
+
+
+
 
 ## Adding functions
 The main files for functions are GUIFunctions.py and SpikeFunctions.py. These files are located in the folders modules/GUI and modules/analysis respectively. The functions that modify the data or create new data should be kept free from any GUI elements and should be placed within SpikeFunctions.py. The functions that plot, reorganise, and/or call the functions from SpikeFunctions.py should be kept free from any modifications directly to the GUI elements that is not plotting and should be placed within GUIFunctions.py. It is advised to keep these files organised, so that functions can be easier found. The current organisational structure is the order in which the functions are being called during a full spike analysis procedure.
 
---Batch analysis example--
+#### Batch analysis feature example
 
 
 ## Connecting functions to GUI elements
 To connect the new functions to the GUI, the GUIMain.py file should be modified by adding new functions in the class. These functions should disable/enable the elements of the GUI that should not be called while the function is running and call the appropriate (new) functions located within the GUIFunctions.py file.
 
---Batch analysis example--
+#### Batch analysis feature example
 
 
 
