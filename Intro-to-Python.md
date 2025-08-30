@@ -13,7 +13,7 @@ Module             - A Python file meant to be imported in another file.\
 IDE                - Integrated Development Environment. A software application meant to help with coding.\
 Packages           - A bundle of Python modules.\
 Python             - A general purpose high-level programming language aimed at readability.\
-Spyder             - PyQt based IDE\
+Spyder             - An IDE\
 Statements         - Python instructions with a specific task.\
 Terminal           - A text based window. Used to write and execute commands, and view outputs.\
 `Text, code block` - A code block denotes code or text that can be directly copied or viewed. If there is text or code between `< >`, it should be replaced with the correct variable.\
