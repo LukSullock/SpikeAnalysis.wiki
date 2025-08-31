@@ -2,7 +2,7 @@
 --Note: the code in this guide has not been extensively tested, so there can be bugs within it--
 
 
-This is a guide intended to show how you can add functionalities to the Spike Analysis Tool.
+This is a guide intended to show how you can add features to the Spike Analysis Tool.
 
 
 ## Code structure
@@ -191,14 +191,14 @@ Now we need to add the code for saving the figures. All the canvasses, which hol
     
         """
         if saveplots[0]:
-            for cnvs, ii in enumerate(self.cnvss_averagewave):
+            for jj, cnvs in enumerate(self.cnvss_averagewave):
                 cnvs.fig.savefig(f"saved/{self.filename[:-4]}_avgwave_{ii+1}.png")
         if saveplots[1]:
             self.cnvs_isi.fig.savefig(f"saved/{self.filename[:-4]}_isi.png")
         if saveplots[2]:
             self.cnvs_amplitudedis.fig.savefig(f"saved/{self.filename[:-4]}_ampdis.png")
         if saveplots[3]:
-            for cnvs, ii in enumerate(self.cnvss_autocorr):
+            for jj, cnvs in enumerate(self.cnvss_autocorr):
                 cnvs.fig.savefig(f"saved/{self.filename[:-4]}_autocorr_{ii+1}.png")
         if saveplots[4]:
             self.cnvs_crosscorr.fig.savefig(f"saved/{self.filename[:-4]}_crosscorr.png")
@@ -260,20 +260,20 @@ Now that we have a file list, we can loop over it, and import each file before s
         filelist=[file[5:] for file in glob.glob("data/*.npz")]
         directory='data'
         
-        for file, ii in enumerate(filelist):
+        for ii, file in enumerate(filelist):
             self.data, self.clusters, self.markers, self.time, self.framerate, self.datatype, self.history, self.identifier, self.channels, nomarker = SpikeFunctions.OpenRecording(directory, file)
             
             
             
             if saveplots[0]:
-                for cnvs, jj in enumerate(self.cnvss_averagewave):
+                for jj, cnvs in enumerate(self.cnvss_averagewave):
                     cnvs.fig.savefig(f"saved/{self.filename[:-4]}_avgwave_{jj+1}.png")
             if saveplots[1]:
                 self.cnvs_isi.fig.savefig(f"saved/{self.filename[:-4]}_isi.png")
             if saveplots[2]:
                 self.cnvs_amplitudedis.fig.savefig(f"saved/{self.filename[:-4]}_ampdis.png")
             if saveplots[3]:
-                for cnvs, jj in enumerate(self.cnvss_autocorr):
+                for jj, cnvs in enumerate(self.cnvss_autocorr):
                     cnvs.fig.savefig(f"saved/{self.filename[:-4]}_autocorr_{jj+1}.png")
             if saveplots[4]:
                 self.cnvs_crosscorr.fig.savefig(f"saved/{self.filename[:-4]}_crosscorr.png")
@@ -343,7 +343,7 @@ There is are several parameters as input. Mimicking this in the Batch analysis t
         filelist=[file[5:] for file in glob.glob("data/*.npz")]
         directory='data'
         
-        for file, ii in enumerate(filelist):
+        for ii, file in enumerate(filelist):
             self.data, self.clusters, self.markers, self.time, self.framerate, self.datatype, self.history, self.identifier, self.channels, nomarker = SpikeFunctions.OpenRecording(directory, file)
             
             self.dsp_autotime.setValue(self.dsps_batchautotime[ii].value())
@@ -360,14 +360,14 @@ There is are several parameters as input. Mimicking this in the Batch analysis t
             CrossCorrelation(self)
             
             if saveplots[0]:
-                for cnvs, jj in enumerate(self.cnvss_averagewave):
+                for jj, cnvs in enumerate(self.cnvss_averagewave):
                     cnvs.fig.savefig(f"saved/{self.filename[:-4]}_avgwave_{jj+1}.png")
             if saveplots[1]:
                 self.cnvs_isi.fig.savefig(f"saved/{self.filename[:-4]}_isi.png")
             if saveplots[2]:
                 self.cnvs_amplitudedis.fig.savefig(f"saved/{self.filename[:-4]}_ampdis.png")
             if saveplots[3]:
-                for cnvs, jj in enumerate(self.cnvss_autocorr):
+                for jj, cnvs in enumerate(self.cnvss_autocorr):
                     cnvs.fig.savefig(f"saved/{self.filename[:-4]}_autocorr_{jj+1}.png")
             if saveplots[4]:
                 self.cnvs_crosscorr.fig.savefig(f"saved/{self.filename[:-4]}_crosscorr.png")
@@ -375,7 +375,105 @@ There is are several parameters as input. Mimicking this in the Batch analysis t
 This function is has the minimum amount of functionalities to be able to perform as the image saving function.
 </details>
 
-Now that this function is done for now, we can work on the function that will update the file list
+This function is done for now, so we can work on the function that will update the file list. First we need to get the file list.
+
+<details>
+    <summary>The function for that will be:</summary>
+
+    def BatchUpdateFiles(self):
+        """Function to update the file list in the Batch analysis tab"""
+        filelist=[file[5:] for file in glob.glob("data/*.npz")]
+
+</details>
+
+Next we need to add a row with parameter inputs for every file. For this we need to know the variables containing the inputs we used in the previous steps in this guide, and we need to know the positions of the widgets, which can be found in the `Ui_SpikeAnalysis.py` file.
+<details>
+    <summary>The variable names are:</summary>
+
+            self.dsps_batchautotime
+            self.dsps_batchcrosstime
+            self.cbs_batchcrosscl1
+            self.cbs_batchcrossch1
+            self.cbs_batchcrosscl2
+            self.cbs_batchcrossch2
+
+Besides these variables, we will also need a variable which holds the checkboxes for the files. We will name it `self.chs_batchfiles`.
+</details>
+
+Knowing the variable names, we only need to know where to insert the widgets. Widgets are added via the `addWidget` method. Searching in the `Ui_SpikeAnalysis.py` file will give the positions of the widgets that have been added by default.
+
+<details>
+    <summary>The positions</summary>
+--Note: if any of the positions or names don't match with what you have, adjust accordingly--\
+Searching for the `Tab_BatchAanlysis` object, as named in the part where we created the UI, will show that the grid layout is named `gridLayout_14`. Searching for the widgets that have been added to this, the most important ones to note are `btn_UpdateFiles`, since it is in the upper left corner, and `btn_RunBatch`, which is the widget in the lower right corner. The positions for these are `0, 0, 1, 1`, and `2, 5, 1, 1` respectively. The first number is the row position, the second number the column position, the third number denotes how many rows it occupies, and the fourth number how many columns it occupies.\
+Furthermore, it is important to know the position of the vertical spacer, since that one will, together with the `Run batch` button, be moved to the bottom of the file list. The position for the vertical spacer is `1, 2, 1, 1`.
+</details>
+
+Knowing these things, we can expand the function to clear the file list and then add a row for every file.
+
+<details>
+    <summary>This will result in the following function:</summary>
+
+    def BatchUpdateFiles(self):
+        """Function to update the file list in the Batch analysis tab"""
+        filelist=[file[5:] for file in glob.glob("data/*.npz")]
+        for ii in reversed(range(len(self.chs_batchfiles))):
+            self.chs_batchfiles[ii].setParent(None)
+        self.chs_batchfiles=[QCheckBox(file, self.Tab_BatchAnalysis) for ii, file in enumerate(filelist)]
+        self.gridLayout_14.removeWidget(self.btn_RunBatch)
+        self.gridLayout_14.removeItem(self.vSp_BatchFiles)
+        for ii, file in enumerate(filelist):
+            self.gridLayout_14.addWidget(self.chs_batchfiles[ii], ii+1, 0, 1, 1)
+        self.gridLayout_14.addWidget(self.btn_RunBatch, ii+3, 5, 1, 1)
+        self.gridLayout_14.addItem(self.vSp_BatchFiles, ii+2, 2, 1, 1)
+
+If you want to test the function, you can do so by adding two lines to the `__init__` function in GUIMain.py.
+<details>
+    <summary>These lines are:</summary>
+
+    self.chs_batchfiles=[]
+    self.btn_UpdateFiles.clicked.connect(lambda: GUIFunctions.BatchUpdateFiles(self))
+
+</details>
+</details>
+
+To finish the rows, we will need to add the parameter input widgets. For this we will slightly modify the previous function so that each row takes up three vertical spaces in the grid layout, which will give the space needed for the cross-correlation inputs. Then we will create the input widgets and assign them to their places.
+<details>
+    <summary>This will result in the following code:</summary>
+
+    def BatchUpdateFiles(self):
+        """Function to update the file list in the Batch analysis tab"""
+        filelist=[file[5:] for file in glob.glob("data/*.npz")]
+        for ii in reversed(range(len(self.chs_batchfiles))):
+            self.chs_batchfiles[ii].setParent(None)
+        self.chs_batchfiles=[QCheckBox(file, self.Tab_BatchAnalysis) for ii, file in enumerate(filelist)]
+        self.gridLayout_14.removeWidget(self.btn_RunBatch)
+        self.gridLayout_14.removeItem(self.vSp_BatchFiles)
+        self.dsps_batchautotime=[QDoubleSpinBox(self.Tab_BatchAnalysis) for _ in range(len(filelist))]
+        [dsps.setDecimals(3) for dsps in self.dsps_batchautotime]
+        [dsps.setValue(2.000000000000000) for dsps in self.dsps_batchautotime]
+        self.dsps_batchcrosstime=[QDoubleSpinBox(self.Tab_BatchAnalysis) for _ in range(len(filelist))]
+        [dsps.setDecimals(3) for dsps in self.dsps_batchcrosstime]
+        [dsps.setValue(2.000000000000000) for dsps in self.dsps_batchcrosstime]
+        self.cbs_batchcrossch1=[QComboBox(self.Tab_BatchAnalysis) for _ in range(len(filelist))]
+        self.cbs_batchcrosscl1=[QComboBox(self.Tab_BatchAnalysis) for _ in range(len(filelist))]
+        self.cbs_batchcrossch2=[QComboBox(self.Tab_BatchAnalysis) for _ in range(len(filelist))]
+        self.cbs_batchcrosscl2=[QComboBox(self.Tab_BatchAnalysis) for _ in range(len(filelist))]
+        for ii, file in enumerate(filelist):
+            self.gridLayout_14.addWidget(self.chs_batchfiles[ii], ii*3+1, 0, 1, 1)
+            self.gridLayout_14.addWidget(self.dsps_batchautotime[ii], ii*3+1, 4, 1, 1)
+            self.gridLayout_14.addWidget(self.dsps_batchcrosstime[ii], ii*3+1, 5, 1, 1)
+            self.gridLayout_14.addWidget(self.cbs_batchcrossch1[ii], ii*3+2, 5, 1, 1)
+            self.gridLayout_14.addWidget(self.cbs_batchcrosscl1[ii], ii*3+2, 6, 1, 1)
+            self.gridLayout_14.addWidget(self.cbs_batchcrossch2[ii], ii*3+3, 5, 1, 1)
+            self.gridLayout_14.addWidget(self.cbs_batchcrosscl2[ii], ii*3+3, 6, 1, 1)
+        self.gridLayout_14.addWidget(self.btn_RunBatch, ii*3+5, 5, 1, 1)
+        self.gridLayout_14.addItem(self.vSp_BatchFiles, ii*3+4, 2, 1, 1)
+
+</details>
+
+Now we need to expand this function with retrieving the channel, cluster and marker data for each file and adding those to the comboboxes. Since changing the channel will recheck the available clusters in the current code for the cross-correlation. We can either follow that, or have the comboboxes have static content. For this guide, we will go with updating the clusters dynamically. To prevent having to reimport the files every time a channel changes, we will store the channels, clusters and markers in a dictionary. This variable will be called `self.batchclusterinfo`.
+
 
 ## Connecting functions to GUI elements
 To connect the new functions to the GUI, the GUIMain.py file should be modified by adding new functions in the class. These functions should disable/enable the elements of the GUI that should not be called while the function is running and call the appropriate (new) functions located within the GUIFunctions.py file.
