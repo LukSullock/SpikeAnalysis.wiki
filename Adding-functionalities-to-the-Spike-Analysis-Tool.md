@@ -57,11 +57,11 @@ As an example, a batch analysis feature will be added to the Spike Analysis Tool
 
 To add a new feature, we first add another tab. This is easily done within the Qt Designer app by first opening the UiSpikeSorter.ui file. In the Object Inspector in the top right, look for the tabWidget object. Then click on it.
 
-<img width="1280" height="690" alt="Screenshot 2025-08-30 173501" src="https://github.com/user-attachments/assets/7c4ac58e-d31c-4aba-b0d5-6f6069c8ee24" />
+<img width="2560" alt="Screenshot 2025-08-30 173501" src="https://github.com/user-attachments/assets/7c4ac58e-d31c-4aba-b0d5-6f6069c8ee24" />
 
 First, in the created UI, select the tab before or after which you want to insert the new tab. In this case we will place it after the Spike sorting tab. Then right click on the tabWidget object in the Object Inspector, and hover your mouse over Insert Page. Then click on After Current Page.
 
-<img width="1280" alt="Screenshot 2025-08-30 173850" src="https://github.com/user-attachments/assets/9b38711a-cddb-4117-8eb2-ee3cacf30dda" />
+<img width="2560" alt="Screenshot 2025-08-30 173850" src="https://github.com/user-attachments/assets/9b38711a-cddb-4117-8eb2-ee3cacf30dda" />
 
 This will create a new blank page. In the Object Inspector, this will create a new object under the tabWidget object named tab. Double clicking on it allows you to set the object name, which makes it easier to find it within the code. For this example it has been renamed to Tab_BatchAnalysis. To change the tab name from Page to Batch Analysis, click on the Page tab, then in the Property Editor, located below the Object Inspector, as indicated with 2, scroll down until you find the currentTabText option, as indicated with 3. Click on Page in the Propery Editor and then rename the tab to Batch Analysis.
 
