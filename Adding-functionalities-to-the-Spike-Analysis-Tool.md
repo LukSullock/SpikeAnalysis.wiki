@@ -1,4 +1,5 @@
----Under construction---
+---Under construction---\
+--Note: the code in this guide has not been extensively tested, so there can be bugs within it--
 
 
 This is a guide intended to show how you can add functionalities to the Spike Analysis Tool.
@@ -59,17 +60,20 @@ To add a new feature, we first add another tab. This is easily done within the Q
 
 <img width="2560" alt="Screenshot 2025-08-30 173501" src="https://github.com/user-attachments/assets/7c4ac58e-d31c-4aba-b0d5-6f6069c8ee24" />
 
+
 First, in the created UI, select the tab before or after which you want to insert the new tab. In this case we will place it after the Spike sorting tab. Then right click on the tabWidget object in the Object Inspector, and hover your mouse over Insert Page. Then click on After Current Page.
 
 <img width="2560" alt="Screenshot 2025-08-30 173850" src="https://github.com/user-attachments/assets/9b38711a-cddb-4117-8eb2-ee3cacf30dda" />
 
+
 This will create a new blank page. In the Object Inspector, this will create a new object under the tabWidget object named tab. Double clicking on it allows you to set the object name, which makes it easier to find it within the code. For this example it has been renamed to Tab_BatchAnalysis. To change the tab name from Page to Batch Analysis, click on the Page tab, then in the Property Editor, located below the Object Inspector, as indicated with 2, scroll down until you find the currentTabText option, as indicated with 3. Click on Page in the Propery Editor and then rename the tab to Batch Analysis.
 
-<img width="1280" height="690" alt="Screenshot 2025-08-30 175426" src="https://github.com/user-attachments/assets/4afd408f-c7cc-4fac-a92e-a1225c2c29ad" />
+<img width="2560" alt="Screenshot 2025-08-30 175426" src="https://github.com/user-attachments/assets/4afd408f-c7cc-4fac-a92e-a1225c2c29ad" />
 
-Before creating the UI for the new feature, the requirements for the new feature should be thought out. For a batch analysis, we want to be able to do several things. Firstly is selecting the files we want to analyse, secondly is selecting which analyses will be performed, and lastly is to set the parameters for the analyses. Since files need to be visually inspected up until at least Spike Sorting, we don't have to include Spike Sorting and earlier analysis tools into the batch analysis, only those that come after Spike Sorting. Which includes Average Waveform, Interspike Interval, Amplitude Distribution, Auto-correlation and Cross-correlation. From these, the only ones that have parameters to be set are Auto-correlation Cross-correlation.
 
-For file selection, the easiest way is to add a dynamic row of checkboxes. Each checkbox is for each detected file within the data subfolder and a button should be added to update this list. The analyses to be performed can then be added as columns of checkboxes. For this example we will keep it relatively simple and have it so that the column headers will be the checkboxes, while the intersections of rows and columns will be the input fields for parameters.\
+Before creating the UI for the new feature, the requirements for the new feature should be thought out. For a batch analysis, we want to be able to do several things. Firstly is selecting the files we want to analyse, secondly is selecting which analyses will be performed, as well as setting the parameters for the analyses, and lastly a button to run the batch analysis. Since files need to be inspected manually up until at least Spike Sorting, we don't have to include Spike Sorting and earlier analysis tools into the batch analysis, only those that come after Spike Sorting. Which includes average waveform, interspike interval, amplitude distribution, auto-correlation and cross-correlation. From these, the only ones that have parameters to be set are auto-correlation and cross-correlation.
+
+For file selection, the easiest way is to add a dynamic row of checkboxes. Each checkbox is for each detected file within the data subfolder. Furthermore, a button should be added to update this list. The analyses to be performed can then be added as columns. For this example we will keep it relatively simple and have it so that the column headers will be the checkboxes, while the intersections of rows and columns will be the input fields for parameters.\
 For the Cross-correlation, the parameters are a bit problematic. The main reason for this is that the parameters require the cluster names that are to be compared to each other. The problem arises in that the program needs to have the data imported to be able to know which clusters are available. Solutions to this could be:\
 1. Import every dataset one by one.
 2. Have the user type in the cluster name.
@@ -78,54 +82,63 @@ For the Cross-correlation, the parameters are a bit problematic. The main reason
 The downsides to these solutions are that with solution 1, it will significantly slow down the program when there are a lot of files. For solution 2, the problem is that it will be very prone to typing mistakes. And for solution 3 is that it will perform a lot of unnecessary analyses, which slows down the program, and produces a lot of unnecessary graphs.\
 For this example we will go with solution 1, and make it so that this update only happens when the button for updating the file list is pressed.
 
-To summarise, what we want is a dynamic row of checkboxes for file selection, where the column headers are checkboxes for analysis selection. There are 5 analyses that we want to include in the selection and the intersections will be for setting parameters. We will also need to add a button to update the file list.
+To summarise, what we want is a dynamic row of checkboxes for file selection, where the column headers are checkboxes for analysis selection. There are 5 analyses that we want to include in the selection and the intersections will be for setting parameters. We will also need to add a button to update the file list and a button to run the batch analysis.
 
 Knowing this, it is time to create the UI for the Batch Analysis. To begin, drag the widgets needed from the Widget Box on the left, indicated with 1, to their approximate location. The widgets for the rows will not be added yet, since the default will be 0 rows. The addition and deletion of rows will be performed via code in a later chapter of this guide. Then add a Vertical Spacer to the bottom.\
 Lastly, give the widgets proper object names, and appearance names. Appearance names for push buttons and checkboxes can be set by double clicking on the widget.\
-After all the object and appearance names have been set, click on the Batch Analysis tab, indicated with 4, then click on the 3x3 grid in the toolbar, indicated with 5. This will organise the widgets in the tab into a grid.
+After all the object and appearance names have been set, click on the Batch Analysis tab, indicated with 4, then click on the 3x3 grid in the toolbar, indicated with 5. This will organise the widgets in the tab into a grid. Most times, this will structure the widgets in an intended way, if that is not the case, you can drag and drop the widgets to move them. The area you are moving the widget to, will be outlined in either red or blue. Red if it is to an existing cell, blue if it is in between cells, which creates a new row or column.
 
-Note that all the widgets should be dragged within the appropriate area, outlined in blue!
+Note that all the widgets should be dragged within the appropriate area, outlined in blue!\
+Also take note of your object names found in the Object Inspector, indicated in the area marked in green.
 
-<img width="1280" height="690" alt="Screenshot 2025-08-30 184726" src="https://github.com/user-attachments/assets/97faed03-b4ca-4fdd-a242-22740587354d" />
+<img width="2560" alt="Screenshot 2025-08-31 112149" src="https://github.com/user-attachments/assets/5d40f1e0-7bd4-4760-a0d0-45bdb41adb43" />
+
 
 Now go to the Open Recording tab. This can be done by selecting the Tab_Recording object in the Object Inspector, by scrolling over the tab selection area, or by clicking on the tab. Then save the UiSpikeSorter.ui file, then click on Form, indicated with 1, and then on View Python Code..., indicated with 2. This will open a new window in which you should select everything from the line indicated with 3:
     class Ui_MainWindow(object):
 
-Once you have selected everything, right click on the selected text, then click on Copy.
+Once you have selected everything, right click on the selected text, then click on Copy. Don't use control + C (command + C on Apple), since this will copy the xml structure, and not the code
 
-<img width="1280" height="690" alt="Screenshot 2025-08-30 192722" src="https://github.com/user-attachments/assets/dfa8b7e2-9a47-4fe9-92d8-50813eaa8613" />
+<img width="2560" alt="Screenshot 2025-08-31 113447" src="https://github.com/user-attachments/assets/68a47fa2-fedd-4d9a-909d-877bca762b01" />
 
-Go to the Ui_SpikeAnalysis.py file, and select everything from the line
 
-    class Ui_MainWindow(object):
-
-which is by default line 28. Up until the line
-
-    # retranslateUi
-
-at the very bottom. Then paste the copied code.\
-You can now run the Ui_SpikeAnalysis.py or main.py file, to check if the layout is correct. If it is, head on to the next part of this guide.
+Go to the Ui_SpikeAnalysis.py file, and select everything from the line `class Ui_MainWindow(object):`, which is by default line 28. Up until the line `# retranslateUi` at the very bottom. Then paste the copied code, overwriting the selected code.\
+You can now run the Ui_SpikeAnalysis.py or main.py file, to check if the layout is correct. If it is, head on to the next part of this guide, otherwise retrace your steps. Generally, if the Batch analysis tab is missing, something likely went wrong when pasting or copying in the code or if the layout is not as intended, check your design in the Qt Designer and see if everything is aligned properly. You can also drag the items a bit back and forth, which can solve the problem.
 
 
 ## Adding functions
 The main files for functions are GUIFunctions.py and SpikeFunctions.py. These files are located in the folders modules/GUI and modules/analysis respectively. The functions that modify the data, create new data or import data should be kept free from any GUI elements and should be placed within SpikeFunctions.py. The functions that plot, reorganise, and/or call the functions from SpikeFunctions.py should be kept free from any modifications directly to the GUI elements that is not plotting and should be placed within GUIFunctions.py. It is advised to keep these files organised, so that functions can be easier found. The current organisational structure is the order in which the functions are being called during a full spike analysis procedure.
 
 #### Batch analysis feature example
-For the batch analysis, we do need to iterate over several files to import them and then analyse them with the given parameters. This requires mostly connecting existing functions to each other. We do not need any new functions that modify, create or import data, therefor, we do not need to add anything in SpikeFunctions.py. We do need to plot and save images. While the current functions already have a feature to plot the figures, there is not a function to automatically save the plots, so that should be added to GUIFunctions.py.
+For the batch analysis, we need to iterate over several files to import them and then analyse them with the given parameters. This requires mostly connecting existing functions to each other. We do not need any new functions that modify, create or import data, therefor, we do not need to add anything in SpikeFunctions.py. We do need to plot and save images. While the current functions already have a feature to plot the figures, there is not a function to automatically save the plots, so that should be added to GUIFunctions.py.
 
-To save a Matplotlib figure, you can use the following function to save a figure stored in the variable fig as a .png file:
+To save a Matplotlib figure, you can use the savefig method to save a figure stored. You can pass the name of the saved file to this method, with an extension. The extension determines the file type.
+<details>
+    <summary>The code for this is:</summary>
 
     fig.savefig("figure.png")
 
-"figure.png" is the file path, and should be adapted to the file location. To save it in the subfolder saved, you can change it to "saved/figure.png". And lastly, to make the file name dynamic, you can use a f-string. An f-string can take a variable in curly brackets { }, and turn that into string. For example:
+This saves the figure stored in fig under the name figure.png in the current directory. You can also save it as a pdf by changing `"figure.png"` to `"figure.pdf"`.
+
+</details>
+
+
+"figure.png" is the file path, and should be adapted to the file location you intend to save the file in. To save it in the subfolder `saved`, you can change it to `"saved/figure.png"`. And lastly, to make the file name dynamic, you can use an f-string. An f-string can take variables in curly brackets { }, and turn those into a string.
+
+<details>
+    <summary>For example:</summary>
 
     data_name = "Strijder.wav"
-    fig.savefig("saved/{data_name[:-4]}.png")
+    fig.savefig(f"saved/{data_name[:-4]}.png")
 
 This will save the figure fig as a .png image in the subfolder saved under the name Strijder.png.
 
-To create the function necessary, we will first need to think which variables are required. For this function, we would like it to save the images created. If we are going to make use of the existing functions, it would be the best if we save the figures after every file. This means that we would need the variables that hold the figures and we need to know which figures to save. So we need the self parameter, which gives access to all the variables stored within the GUI class, and we need a parameter which indicates which plots are to be saved, which will be named saveplots in this guide.\
-That leaves us with the following function:
+</details>
+
+To create the functions necessary for the batch analysis, we will first need to think which variables are required. For this function, we would like it to save the images created. If we are going to make use of the existing functions, it would be the best if we save the figures after every file. This means that we would need the variables that hold the figures and we need to know which figures to save. So we need the self parameter, which gives access to all the variables stored within the GUI class, and we need a parameter which indicates which plots are to be saved, which will be named `saveplots` in this guide.
+
+<details>
+    <summary>That leaves us with the following function:</summary>
 
     def BatchAnalysis(self, saveplots):
         """
@@ -144,7 +157,12 @@ That leaves us with the following function:
         """
         pass
 
-Now we need to add the code for saving the figures. All the canvasses, which hold the figures and axes, are contained in variables starting with self.cnvs. Note that the average waveform and auto-correlation variables start with self.cnvss, which has been done intentionally to indicate that those are variables which hold a list of canvasses, instead of just one canvas. The full list for the relevant canvasses is:
+</details>
+
+Now we need to add the code for saving the figures. All the canvasses, which hold the figures and axes, are contained in variables starting with `self.cnvs_`. Note that the average waveform and auto-correlation variables start with `self.cnvss_`, which has been done intentionally to indicate that those are variables that hold a list of canvasses, instead of just one canvas. You can find the full list of variables that hold canvasses in the `__init__` function in `GUIMain.py`.
+
+<details>
+    <summary>The list of the relevant canvas variables is:</summary>
 
     self.cnvss_averagewave
     self.cnvs_isi
@@ -152,8 +170,10 @@ Now we need to add the code for saving the figures. All the canvasses, which hol
     self.cnvss_autocorr
     self.cnvs_crosscorr
 
+</details>
 
-These variables contain all the canvasses that need to be saved. Combining this with the savefig function, it gives the following code:
+<details>
+    <summary>Combining this with the savefig function gives the following code:</summary>
 
     def BatchAnalysis(self, saveplots):
         """
@@ -172,23 +192,206 @@ These variables contain all the canvasses that need to be saved. Combining this 
         """
         if saveplots[0]:
             for cnvs, ii in enumerate(self.cnvss_averagewave):
-                cnvs.fig.savefig("saved/{self.filename[:-4]}_avgwave_{ii+1}.png")
+                cnvs.fig.savefig(f"saved/{self.filename[:-4]}_avgwave_{ii+1}.png")
         if saveplots[1]:
-            self.cnvs_isi.fig.savefig("saved/{self.filename[:-4]}_isi.png")
+            self.cnvs_isi.fig.savefig(f"saved/{self.filename[:-4]}_isi.png")
         if saveplots[2]:
-            self.cnvs_amplitudedis.fig.savefig("saved/{self.filename[:-4]}_ampdis.png")
+            self.cnvs_amplitudedis.fig.savefig(f"saved/{self.filename[:-4]}_ampdis.png")
         if saveplots[3]:
             for cnvs, ii in enumerate(self.cnvss_autocorr):
-                cnvs.fig.savefig("saved/{self.filename[:-4]}_autocorr_{ii+1}.png")
+                cnvs.fig.savefig(f"saved/{self.filename[:-4]}_autocorr_{ii+1}.png")
         if saveplots[4]:
-            self.cnvs_crosscorr.fig.savefig("saved/{self.filename[:-4]}_crosscorr.png")
+            self.cnvs_crosscorr.fig.savefig(f"saved/{self.filename[:-4]}_crosscorr.png")
 
+This function saves the current figures that are indicated by the `saveplots` variable.
+</details>
+
+Now, we still need to import the files. And if you would use this code, the figures will have no titles. We also need to create the function to update the file list.\
+To speed up the import process a bit, we can assume that all the files used for batch analysis will always be files saved with the Spike Analysis Tool. This assumptions is based on the need for cluster data for the analysis we include within the batch analysis, which means that we can ignore all files except those with the .npz extension. To list the files in the data subfolder, we can use the `glob` library.
+<details>
+    <summary>The code for this is:</summary>
+
+    filelist=glob.glob("data/*.npz")
+
+Printing the list this generates gives:
+
+    ['data\\cockroach_leg_filt.npz',
+     'data\\cockroach_leg_filt_datasel.npz',
+     'data\\cockroach_leg_filt_datasel_spikesort.npz',
+     'data\\grasshopper_doublespike_filt.npz',
+     'data\\grasshopper_doublespike_filt_datasel.npz',
+     'data\\grasshopper_doublespike_filt_datasel_spikesort.npz',
+     'data\\Strijder_filt.npz',
+     'data\\Strijder_filt_datasel.npz',
+     'data\\Strijder_filt_datasel2.npz',
+     'data\\Strijder_filt_datasel_spikesort.npz']
+
+You can see that it generates a list containing the relative paths of all the files. We, however, want just the filenames. So we will have to loop over the list, and remove the `data\\` parts.
+
+</details>
+
+<details>
+    <summary>In one line, the code will look as follows:</summary>
+
+    filelist=[file[5:] for file in glob.glob("data/*.npz")]
+
+</details>
+
+Now that we have a file list, we can loop over it, and import each file before saving the figures.
+
+<details>
+    <summary>The function will then look as follows:</summary>
+
+    def BatchAnalysis(self, saveplots):
+        """
+        Function save the necessary figures.
+    
+        Parameters
+        ----------
+        saveplots : list
+            List of booleans indicating which plots need to be saved.
+            In order:   Average waveform,
+                        Interspike interval,
+                        Amplitude distribution,
+                        Auto-correlation,
+                        Cross-correlation
+    
+        """
+        filelist=[file[5:] for file in glob.glob("data/*.npz")]
+        directory='data'
+        
+        for file, ii in enumerate(filelist):
+            self.data, self.clusters, self.markers, self.time, self.framerate, self.datatype, self.history, self.identifier, self.channels, nomarker = SpikeFunctions.OpenRecording(directory, file)
+            
+            
+            
+            if saveplots[0]:
+                for cnvs, jj in enumerate(self.cnvss_averagewave):
+                    cnvs.fig.savefig(f"saved/{self.filename[:-4]}_avgwave_{jj+1}.png")
+            if saveplots[1]:
+                self.cnvs_isi.fig.savefig(f"saved/{self.filename[:-4]}_isi.png")
+            if saveplots[2]:
+                self.cnvs_amplitudedis.fig.savefig(f"saved/{self.filename[:-4]}_ampdis.png")
+            if saveplots[3]:
+                for cnvs, jj in enumerate(self.cnvss_autocorr):
+                    cnvs.fig.savefig(f"saved/{self.filename[:-4]}_autocorr_{jj+1}.png")
+            if saveplots[4]:
+                self.cnvs_crosscorr.fig.savefig(f"saved/{self.filename[:-4]}_crosscorr.png")
+    
+
+</details>
+
+In between the data import and saving the figures, we should update the figures. For this we can mostly use the functions already present in GUIFunctions.
+<details>
+    <summary>The code for updating the figures will look as follows:</summary>
+
+    AverageWaveform(self)
+    InterSpikeInterval(self)
+    AmplitudeDistribution(self)
+    AutoCorrelation(self)
+    CrossCorrelation(self)
+
+</details>
+
+This is not complete yet, however, since we also need to pass through the parameters for the auto-correlation and cross-correlation. Inspecting the functions for auto- and cross-correlation will show that the parameters are pulled directly from the GUI. This leaves us with two options, the first is to adjust the code so that the parameters will be given as parameters, and the second option is to directly set the parameters in the GUI before the correlations are ran. For this guide, we will go with the second option. To do this, we first need know from which variables we need to pull the parameters.
+<details>
+    <summary>For the auto-correlation:</summary>
+There is only one parameter as input, which is a double spinbox. Mimicking this in the Batch analysis tab will leave us with a single variable that will hold a list of double spinboxes, one for each file. In this guide this variable will be named `self.dsps_batchautotime`.
+
+<details>
+    <summary>Implementing this will result in the following code snippet:</summary>
+
+    self.dsp_autotime.setValue(self.dsps_batchautotime[ii].value())
+
+</details>
+</details>
+
+<details>
+    <summary>For the cross-correlation:</summary>
+There is are several parameters as input. Mimicking this in the Batch analysis tab will leave us with a variable that will hold a list of double spinboxes, one for each file. In this guide this variable will be named `self.dsps_batchcrosstime`. As well as a total of 4 variables for selecting the channels with clusters or marker. Which will be named `self.cbs_batchcrosscl1`, `self.cbs_batchcrossch1`, `self.cbs_batchcrosscl2`, `self.cbs_batchcrossch2`.
+
+<details>
+    <summary>Implementing this will result in the following code snippet:</summary>
+
+    self.dsp_crosstime.setValue(self.dsps_batchcrosstime[ii].value())
+    self.cb_crosscl1.setCurrentText(self.cbs_batchcrosscl1[ii].currentText())
+    self.cb_crossch1.setCurrentText(self.cbs_batchcrossch1[ii].currentText())
+    self.cb_crosscl2.setCurrentText(self.cbs_batchcrosscl2[ii].currentText())
+    self.cb_crossch2.setCurrentText(self.cbs_batchcrossch2[ii].currentText())
+
+</details>
+</details>
+
+<details>
+    <summary>Implementing both of these code snippets will result in the following function:</summary>
+
+    def BatchAnalysis(self, saveplots):
+        """
+        Function save the necessary figures.
+    
+        Parameters
+        ----------
+        saveplots : list
+            List of booleans indicating which plots need to be saved.
+            In order:   Average waveform,
+                        Interspike interval,
+                        Amplitude distribution,
+                        Auto-correlation,
+                        Cross-correlation
+    
+        """
+        filelist=[file[5:] for file in glob.glob("data/*.npz")]
+        directory='data'
+        
+        for file, ii in enumerate(filelist):
+            self.data, self.clusters, self.markers, self.time, self.framerate, self.datatype, self.history, self.identifier, self.channels, nomarker = SpikeFunctions.OpenRecording(directory, file)
+            
+            self.dsp_autotime.setValue(self.dsps_batchautotime[ii].value())
+            self.dsp_crosstime.setValue(self.dsps_batchcrosstime[ii].value())
+            self.cb_crosscl1.setCurrentText(self.cbs_batchcrosscl1[ii].currentText())
+            self.cb_crossch1.setCurrentText(self.cbs_batchcrossch1[ii].currentText())
+            self.cb_crosscl2.setCurrentText(self.cbs_batchcrosscl2[ii].currentText())
+            self.cb_crossch2.setCurrentText(self.cbs_batchcrossch2[ii].currentText())
+            
+            AverageWaveform(self)
+            InterSpikeInterval(self)
+            AmplitudeDistribution(self)
+            AutoCorrelation(self)
+            CrossCorrelation(self)
+            
+            if saveplots[0]:
+                for cnvs, jj in enumerate(self.cnvss_averagewave):
+                    cnvs.fig.savefig(f"saved/{self.filename[:-4]}_avgwave_{jj+1}.png")
+            if saveplots[1]:
+                self.cnvs_isi.fig.savefig(f"saved/{self.filename[:-4]}_isi.png")
+            if saveplots[2]:
+                self.cnvs_amplitudedis.fig.savefig(f"saved/{self.filename[:-4]}_ampdis.png")
+            if saveplots[3]:
+                for cnvs, jj in enumerate(self.cnvss_autocorr):
+                    cnvs.fig.savefig(f"saved/{self.filename[:-4]}_autocorr_{jj+1}.png")
+            if saveplots[4]:
+                self.cnvs_crosscorr.fig.savefig(f"saved/{self.filename[:-4]}_crosscorr.png")
+
+This function is has the minimum amount of functionalities to be able to perform as the image saving function.
+</details>
+
+Now that this function is done for now, we can work on the function that will update the file list
 
 ## Connecting functions to GUI elements
 To connect the new functions to the GUI, the GUIMain.py file should be modified by adding new functions in the class. These functions should disable/enable the elements of the GUI that should not be called while the function is running and call the appropriate (new) functions located within the GUIFunctions.py file.
 
 #### Batch analysis feature example
 
+
+
+Potential challenges:
+* A different method to be able to set parameters from those mentioned, or think of your own method.
+* Expand the Batch analysis to be able to optionally save the cluster data as .csv as well.
+* Being able to select for each file individually in the batch analysis which analyses will be performed on it.
+* Adjust the file selection in the batch analysis, so that it will only use the latest of a series of data files.
+* Speed up the batch analysis by modifying the code so that it no longer plots the figures during the batch analysis, only saving the figures.
+* Add the feature to be able to increase or decrease bin sizes for interspike interval, amplitude distribution, auto-correlation and/or cross-correlation.
+* Add the feature to be able to set the time before and after the onset individually in cross-correlation.
 
 
 [PyQt]: https://github.com/LukSullock/SpikeAnalysis/wiki/Intro-to-Python#creating-a-gui-with-pyqt5
