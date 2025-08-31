@@ -13,7 +13,7 @@ The code is structured in a way to make it easier to add new functionalities to 
 
 Within all these files is a hierarchy that should be kept. A file higher in the hierarchy only imports functions from the files directly below it, this is for easier modifications and reducing the amount of bugs. At the top of the hierarchy is the main.py file. Below this is the file GUIMain.py, which is followed by the files Ui_SpikeAnalysis.py and GUIFunctions.py on the next layer. Ui_SpikeAnalysis.py is followed by QtMplCanvas.py and GUIFunctions.py is followed by SpikeFunctions.py.
 
-<img width="650" height="695" alt="Screenshot 2025-08-30 165558" src="https://github.com/user-attachments/assets/bf4b2d0c-6ad8-4e08-b6c8-eef7e84314f5" />
+<img width="295" alt="Screenshot 2025-08-30 165558" src="https://github.com/user-attachments/assets/bf4b2d0c-6ad8-4e08-b6c8-eef7e84314f5" />
 
 
 
@@ -61,7 +61,7 @@ To add a new feature, we first add another tab. This is easily done within the Q
 
 First, in the created UI, select the tab before or after which you want to insert the new tab. In this case we will place it after the Spike sorting tab. Then right click on the tabWidget object in the Object Inspector, and hover your mouse over Insert Page. Then click on After Current Page.
 
-<img width="1280" height="690" alt="Screenshot 2025-08-30 173850" src="https://github.com/user-attachments/assets/9b38711a-cddb-4117-8eb2-ee3cacf30dda" />
+<img width="1280" alt="Screenshot 2025-08-30 173850" src="https://github.com/user-attachments/assets/9b38711a-cddb-4117-8eb2-ee3cacf30dda" />
 
 This will create a new blank page. In the Object Inspector, this will create a new object under the tabWidget object named tab. Double clicking on it allows you to set the object name, which makes it easier to find it within the code. For this example it has been renamed to Tab_BatchAnalysis. To change the tab name from Page to Batch Analysis, click on the Page tab, then in the Property Editor, located below the Object Inspector, as indicated with 2, scroll down until you find the currentTabText option, as indicated with 3. Click on Page in the Propery Editor and then rename the tab to Batch Analysis.
 
