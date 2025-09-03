@@ -472,7 +472,25 @@ To finish the rows, we will need to add the parameter input widgets. For this we
 
 </details>
 
-Now we need to expand this function with retrieving the channel, cluster and marker data for each file and adding those to the comboboxes. Since changing the channel will recheck the available clusters in the current code for the cross-correlation. We can either follow that, or have the comboboxes have static content. For this guide, we will go with updating the clusters dynamically. To prevent having to reimport the files every time a channel changes, we will store the channels, clusters and markers in a dictionary. This variable will be called `self.batchclusterinfo`.
+Now we need to expand this function with retrieving the channel, cluster and marker data for each file and adding those to the comboboxes. Since changing the channel will recheck the available clusters in the current code for the cross-correlation. We can either follow that, or have the comboboxes have static content. For this guide, we will go with updating the clusters dynamically. To prevent having to reimport the files every time a channel changes, we will store the channels, clusters and markers in a dictionary. This variable will be called `self.batchclusterinfo`. This variable will be initialised in GUIMain.py, specifically in the __init__ function.
+
+<details>
+    <summary>Importing the data.</summary>
+For the imports, we can use the `OpenRecording` function from `SpikeFunctions.py` and reuse the for loop we created earlier to also import and later to store and set the data.\
+The code for the import will be:
+
+    SpikeFunctions.OpenRecording("data", file)
+
+</details>
+<details>
+    <summary>Storing the data.</summary>
+To store the data we will use the dictionary variable mentioned earlier, named `self.batchclusterinfo`. We will be using the filenames as the keys.\
+The code for that will be:
+
+    clusterdata = 
+    self.batchclusterinfo[file] = {[]}
+
+</details>
 
 
 ## Connecting functions to GUI elements
