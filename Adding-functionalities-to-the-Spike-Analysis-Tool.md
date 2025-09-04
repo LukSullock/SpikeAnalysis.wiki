@@ -479,7 +479,7 @@ Now we need to expand this function with retrieving the channel, cluster and mar
 For the imports, we can use the `OpenRecording` function from `SpikeFunctions.py` and reuse the for loop we created earlier to also import and later to store and set the data.\
 The code for the import will be:
 
-    SpikeFunctions.OpenRecording("data", file)
+    self.data, self.clusters, self.markers, self.time, self.framerate, self.datatype, self.history, self.identifier, self.channels, nomarker = SpikeFunctions.OpenRecording("data", file)
 
 </details>
 <details>
@@ -487,11 +487,27 @@ The code for the import will be:
 To store the data we will use the dictionary variable mentioned earlier, named `self.batchclusterinfo`. We will be using the filenames as the keys.\
 The code for that will be:
 
-    clusterdata = 
-    self.batchclusterinfo[file] = {[]}
+    self.batchclusterinfo[file] = {}
+    for jj, chan in enumerate(self.channels):
+        self.batchclusterinfo[file][chan] = [f'Cluster {clus[4][0]}' for clus in self.clusters[0]]
+
+</details>
+<details>
+    <summary>Adding the clusters to the comboboxes</summary>
+To add the clusters to the comboboxes, we can do that in the same for loop. The code for that will be:
+
+    self.cbs_batchcrossch1[ii].addItems(self.channels)
+    self.cbs_batchcrossch1[ii].addItems([f'Marker {key}' for key in self.markers.keys()])
+    self.cbs_batchcrossch2[ii].addItems(self.channels)
+    self.cbs_batchcrosscl1[ii].addItems(self.batchclusterinfo[file][self.channels[0]])
+    self.cbs_batchcrosscl2[ii].addItems(self.batchclusterinfo[file][self.channels[0]])
 
 </details>
 
+<details>
+    <summary>Updating the file list</summary>
+
+</details>
 
 ## Connecting functions to GUI elements
 To connect the new functions to the GUI, the GUIMain.py file should be modified by adding new functions in the class. These functions should disable/enable the elements of the GUI that should not be called while the function is running and call the appropriate (new) functions located within the GUIFunctions.py file.
