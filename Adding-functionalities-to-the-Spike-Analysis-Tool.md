@@ -386,6 +386,18 @@ This function is done for now, so we can work on the function that will update t
 
 </details>
 
+Now that we have the file list, we need to filter the files based on the content, since all our analysis options will require the cluster data, we can filter on that.
+
+<details>
+    <summary>Code for filtering the file list</summary>
+
+    for ii in reversed(range(len(filelist))):
+        self.data, self.clusters, self.markers, self.time, self.framerate, self.datatype, self.history, self.identifier, self.channels, nomarker = SpikeFunctions.OpenRecording("data", filelist[ii])
+        if len(self.clusters) == 0:
+            filelist.remove(filelist[ii])
+
+</details>
+
 Next we need to add a row with parameter inputs for every file. For this we need to know the variables containing the inputs we used in the previous steps in this guide, and we need to know the positions of the widgets, which can be found in the `Ui_SpikeAnalysis.py` file.
 <details>
     <summary>The variable names are:</summary>
@@ -417,6 +429,10 @@ Knowing these things, we can expand the function to clear the file list and then
     def BatchUpdateFiles(self):
         """Function to update the file list in the Batch analysis tab"""
         filelist=[file[5:] for file in glob.glob("data/*.npz")]
+        for ii in reversed(range(len(filelist))):
+            self.data, self.clusters, self.markers, self.time, self.framerate, self.datatype, self.history, self.identifier, self.channels, nomarker = SpikeFunctions.OpenRecording("data", filelist[ii])
+            if len(self.clusters) == 0:
+                filelist.remove(filelist[ii])
         for ii in reversed(range(len(self.chs_batchfiles))):
             self.chs_batchfiles[ii].setParent(None)
         self.chs_batchfiles=[QCheckBox(file, self.Tab_BatchAnalysis) for ii, file in enumerate(filelist)]
@@ -444,6 +460,10 @@ To finish the rows, we will need to add the parameter input widgets. For this we
     def BatchUpdateFiles(self):
         """Function to update the file list in the Batch analysis tab"""
         filelist=[file[5:] for file in glob.glob("data/*.npz")]
+        for ii in reversed(range(len(filelist))):
+            self.data, self.clusters, self.markers, self.time, self.framerate, self.datatype, self.history, self.identifier, self.channels, nomarker = SpikeFunctions.OpenRecording("data", filelist[ii])
+            if len(self.clusters) == 0:
+                filelist.remove(filelist[ii])
         for ii in reversed(range(len(self.chs_batchfiles))):
             self.chs_batchfiles[ii].setParent(None)
         self.chs_batchfiles=[QCheckBox(file, self.Tab_BatchAnalysis) for ii, file in enumerate(filelist)]
@@ -476,7 +496,7 @@ Now we need to expand this function with retrieving the channel, cluster and mar
 
 <details>
     <summary>Importing the data.</summary>
-For the imports, we can use the `OpenRecording` function from `SpikeFunctions.py` and reuse the for loop we created earlier to also import and later to store and set the data.\
+For the imports, we can use the `OpenRecording` function from `SpikeFunctions.py` again and reuse the for loop we created earlier to also import and later to store and set the data.\
 The code for the import will be:
 
     self.data, self.clusters, self.markers, self.time, self.framerate, self.datatype, self.history, self.identifier, self.channels, nomarker = SpikeFunctions.OpenRecording("data", file)
@@ -504,10 +524,96 @@ To add the clusters to the comboboxes, we can do that in the same for loop. The 
 
 </details>
 
+There is one last thing left to do for this function, and that is to update the cluster comboboxes when the channel comboboxes are changed.
 <details>
-    <summary>Updating the file list</summary>
+    <summary>Final function for updating the rows</summary>
+The code for connecting the text change of the channel comboboxes should be placed at the near end or at the end, to prevent it from being ran an unnecessary amount of time. They should also be disconnected at the beginning of the function to prevent them from calling the functions while we are updating the comboboxes.
+
+    def BatchUpdateFiles(self):
+        """Function to update the file list in the Batch analysis tab"""
+        [self.cbs_batchcrossch1[ii].currentTextChanged.disconnect() for ii in range(len(self.cbs_batchcrossch1))]
+        [self.cbs_batchcrossch2[ii].currentTextChanged.disconnect() for ii in range(len(self.cbs_batchcrossch2))]
+        filelist=[file[5:] for file in glob.glob("data/*.npz")]
+        for ii in reversed(range(len(filelist))):
+            self.data, self.clusters, self.markers, self.time, self.framerate, self.datatype, self.history, self.identifier, self.channels, nomarker = SpikeFunctions.OpenRecording("data", filelist[ii])
+            if len(self.clusters) == 0:
+                filelist.remove(filelist[ii])
+        for ii in reversed(range(len(self.chs_batchfiles))):
+            self.chs_batchfiles[ii].setParent(None)
+        self.chs_batchfiles=[QCheckBox(file, self.Tab_BatchAnalysis) for ii, file in enumerate(filelist)]
+        self.gridLayout_14.removeWidget(self.btn_RunBatch)
+        self.gridLayout_14.removeItem(self.vSp_BatchFiles)
+        self.dsps_batchautotime=[QDoubleSpinBox(self.Tab_BatchAnalysis) for _ in range(len(filelist))]
+        [dsps.setDecimals(3) for dsps in self.dsps_batchautotime]
+        [dsps.setValue(2.000000000000000) for dsps in self.dsps_batchautotime]
+        self.dsps_batchcrosstime=[QDoubleSpinBox(self.Tab_BatchAnalysis) for _ in range(len(filelist))]
+        [dsps.setDecimals(3) for dsps in self.dsps_batchcrosstime]
+        [dsps.setValue(2.000000000000000) for dsps in self.dsps_batchcrosstime]
+        self.cbs_batchcrossch1=[QComboBox(self.Tab_BatchAnalysis) for _ in range(len(filelist))]
+        self.cbs_batchcrosscl1=[QComboBox(self.Tab_BatchAnalysis) for _ in range(len(filelist))]
+        self.cbs_batchcrossch2=[QComboBox(self.Tab_BatchAnalysis) for _ in range(len(filelist))]
+        self.cbs_batchcrosscl2=[QComboBox(self.Tab_BatchAnalysis) for _ in range(len(filelist))]
+        for ii, file in enumerate(filelist):
+            self.gridLayout_14.addWidget(self.chs_batchfiles[ii], ii*3+1, 0, 1, 1)
+            self.gridLayout_14.addWidget(self.dsps_batchautotime[ii], ii*3+1, 4, 1, 1)
+            self.gridLayout_14.addWidget(self.dsps_batchcrosstime[ii], ii*3+1, 5, 1, 1)
+            self.gridLayout_14.addWidget(self.cbs_batchcrossch1[ii], ii*3+2, 5, 1, 1)
+            self.gridLayout_14.addWidget(self.cbs_batchcrosscl1[ii], ii*3+2, 6, 1, 1)
+            self.gridLayout_14.addWidget(self.cbs_batchcrossch2[ii], ii*3+3, 5, 1, 1)
+            self.gridLayout_14.addWidget(self.cbs_batchcrosscl2[ii], ii*3+3, 6, 1, 1)
+            self.data, self.clusters, self.markers, self.time, self.framerate, self.datatype, self.history, self.identifier, self.channels, nomarker = SpikeFunctions.OpenRecording("data", file)
+            self.batchclusterinfo[file] = {}
+            for jj, chan in enumerate(self.channels):
+                self.batchclusterinfo[file][chan] = [f'Cluster {clus[4][0]}' for clus in self.clusters[0]]
+            self.cbs_batchcrossch1[ii].addItems(self.channels)
+            self.cbs_batchcrossch1[ii].addItems([f'Marker {key}' for key in self.markers.keys()])
+            self.cbs_batchcrossch2[ii].addItems(self.channels)
+            self.cbs_batchcrosscl1[ii].addItems(self.batchclusterinfo[file][self.channels[0]])
+            self.cbs_batchcrosscl2[ii].addItems(self.batchclusterinfo[file][self.channels[0]])
+        [self.cbs_batchcrossch1[ii].currentTextChanged.connect(lambda: batchclusterupdate(self)) for ii in range(len(filelist))]
+        [self.cbs_batchcrossch2[ii].currentTextChanged.connect(lambda: batchclusterupdate(self)) for ii in range(len(filelist))]
+        batchclusterupdate(self)
+        self.gridLayout_14.addWidget(self.btn_RunBatch, ii*3+5, 5, 1, 1)
+        self.gridLayout_14.addItem(self.vSp_BatchFiles, ii*3+4, 2, 1, 1)
+
+There are a lot of for loops that iterate over the same range, try to compact them!
+</details>
+
+For the last function we make, it should update the cluster comboboxes. To start we should clear the cluster comboboxes.
+
+<details>
+    <summary>Clearing the cluster comboboxes</summary>
+
+    def batchclusterupdate(self):
+        """Function to update the cluster comboboxes"""
+        [self.cbs_batchcrosscl1[ii].clear() for ii in range(len(self.cbs_batchcrosscl1))]
+        [self.cbs_batchcrosscl2[ii].clear() for ii in range(len(self.cbs_batchcrosscl2))]
 
 </details>
+
+Next, we should add cluster data based on the selected channel or marker.
+
+<details>
+    <summary>Adding cluster data</summary>
+
+    for ii in range(len(self.cbs_batchcrossch1)):
+        file = self.chs_batchfiles[ii].text()
+        channel = self.cbs_batchcrossch1[ii].getCurrentText()
+        try:
+            clusters = self.batchclusterinfo[file][channel]
+        except KeyError:
+            clusters = []
+        self.cbs_batchcrosscl1[ii].addItems(clusters)
+        channel = self.cbs_batchcrossch2[ii].getCurrentText()
+        try:
+            clusters = self.batchclusterinfo[file][channel]
+        except KeyError:
+            clusters = []
+        self.cbs_batchcrosscl2[ii].addItems(clusters)
+
+</details>
+
+That were all the functions that needed to be made in GUIFunctions.py.
 
 ## Connecting functions to GUI elements
 To connect the new functions to the GUI, the GUIMain.py file should be modified by adding new functions in the class. These functions should disable/enable the elements of the GUI that should not be called while the function is running and call the appropriate (new) functions located within the GUIFunctions.py file.
