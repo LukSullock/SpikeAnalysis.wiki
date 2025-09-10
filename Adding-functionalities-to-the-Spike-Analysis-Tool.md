@@ -107,10 +107,10 @@ You can now run the Ui_SpikeAnalysis.py or main.py file, to check if the layout 
 
 
 ## Adding functions
-The main files for functions are GUIFunctions.py and SpikeFunctions.py. These files are located in the folders modules/GUI and modules/analysis respectively. The functions that modify the data, create new data or import data should be kept free from any GUI elements and should be placed within SpikeFunctions.py. The functions that plot, reorganise, and/or call the functions from SpikeFunctions.py should be kept free from any modifications directly to the GUI elements that is not plotting and should be placed within GUIFunctions.py. It is advised to keep these files organised, so that functions can be easier found. The current organisational structure is the order in which the functions are being called during a full spike analysis procedure.
+The main files for functions are `GUIFunctions.py` and `SpikeFunctions.py`. These files are located in the folders modules/GUI and modules/analysis respectively. The functions that modify the data, create new data or import data should be kept free from any GUI elements and should be placed within `SpikeFunctions.py`. The functions that plot, reorganise, and/or call the functions from `SpikeFunctions.py` should be kept free from any modifications directly to the GUI elements that is not plotting and should be placed within `GUIFunctions.py`. It is advised to keep these files organised, so that functions can be easier found. The current organisational structure is the order in which the functions are being called during a full spike analysis procedure.
 
 #### Batch analysis feature example
-For the batch analysis, we need to iterate over several files to import them and then analyse them with the given parameters. This requires mostly connecting existing functions to each other. We do not need any new functions that modify, create or import data, therefor, we do not need to add anything in SpikeFunctions.py. We do need to plot and save images. While the current functions already have a feature to plot the figures, there is not a function to automatically save the plots, so that should be added to GUIFunctions.py.
+For the batch analysis, we need to iterate over several files to import them and then analyse them with the given parameters. This requires mostly connecting existing functions to each other. We do not need any new functions that modify, create or import data, therefor, we do not need to add anything in `SpikeFunctions.py`. We do need to plot and save images. While the current functions already have a feature to plot the figures, there is not a function to automatically save the plots, so that should be added to `GUIFunctions.py`.
 
 To save a Matplotlib figure, you can use the savefig method to save a figure stored. You can pass the name of the saved file to this method, with an extension. The extension determines the file type.
 <details>
@@ -123,7 +123,7 @@ This saves the figure stored in fig under the name figure.png in the current dir
 </details>
 
 
-"figure.png" is the file path, and should be adapted to the file location you intend to save the file in. To save it in the subfolder `saved`, you can change it to `"saved/figure.png"`. And lastly, to make the file name dynamic, you can use an f-string. An f-string can take variables in curly brackets { }, and turn those into a string.
+`"figure.png"` is the file path, and should be adapted to the file location you intend to save the file in. To save it in the subfolder `saved`, you can change it to `"saved/figure.png"`. And lastly, to make the file name dynamic, you can use an f-string. An f-string can take variables in curly brackets { }, and turn those into a string.
 
 <details>
     <summary>For example:</summary>
@@ -131,18 +131,18 @@ This saves the figure stored in fig under the name figure.png in the current dir
     data_name = "Strijder.wav"
     fig.savefig(f"saved/{data_name[:-4]}.png")
 
-This will save the figure fig as a .png image in the subfolder saved under the name Strijder.png.
+This will save the figure fig as a .png image in the subfolder saved under the name `Strijder.png`.
 
 </details>
 
-To create the functions necessary for the batch analysis, we will first need to think which variables are required. For this function, we would like it to save the images created. If we are going to make use of the existing functions, it would be the best if we save the figures after every file. This means that we would need the variables that hold the figures and we need to know which figures to save. So we need the self parameter, which gives access to all the variables stored within the GUI class, and we need a parameter which indicates which plots are to be saved, which will be named `saveplots` in this guide.
+To create the functions necessary for the batch analysis, we will first need to think which variables are required. For this function, we would like it to save the images created. If we are going to make use of the existing functions, it would be the best if we save the figures after every file. This means that we would need the variables that hold the figures and we need to know which figures to save. So we need the `self` parameter, which gives access to all the variables stored within the GUI class, and we need a parameter which indicates which plots are to be saved, which will be named `saveplots` in this guide.
 
 <details>
     <summary>That leaves us with the following function:</summary>
 
     def BatchAnalysis(self, saveplots):
         """
-        Function save the necessary figures.
+        Function to save the necessary figures.
     
         Parameters
         ----------
@@ -173,11 +173,11 @@ Now we need to add the code for saving the figures. All the canvasses, which hol
 </details>
 
 <details>
-    <summary>Combining this with the savefig function gives the following code:</summary>
+    <summary>Combining the variables with the `savefig` function gives the following code:</summary>
 
     def BatchAnalysis(self, saveplots):
         """
-        Function save the necessary figures.
+        Function to save the necessary figures.
     
         Parameters
         ----------
@@ -203,11 +203,11 @@ Now we need to add the code for saving the figures. All the canvasses, which hol
         if saveplots[4]:
             self.cnvs_crosscorr.fig.savefig(f"saved/{self.filename[:-4]}_crosscorr.png")
 
-This function saves the current figures that are indicated by the `saveplots` variable.
+This function saves the current figures that are indicated by the `saveplots` variable. Note that for the average waveform and auto-correlation plots, a for loop is required to iterate over all the figures.
 </details>
 
-Now, we still need to import the files. And if you would use this code, the figures will have no titles. We also need to create the function to update the file list.\
-To speed up the import process a bit, we can assume that all the files used for batch analysis will always be files saved with the Spike Analysis Tool. This assumptions is based on the need for cluster data for the analysis we include within the batch analysis, which means that we can ignore all files except those with the .npz extension. To list the files in the data subfolder, we can use the `glob` library.
+Now, we still need to import the files. Note that if you would use this exact code, the figures will have no titles. We also need to create the function to update the file list.\
+To speed up the import process a bit, we can assume that all the files used for batch analysis will always be files saved with the Spike Analysis Tool. This assumptions is based on the need for cluster data for the analysis we include within the batch analysis, which means that we can ignore all files except those with the `.npz` extension. To list the files in the data subfolder, we can use the `glob` library.
 <details>
     <summary>The code for this is:</summary>
 
@@ -244,7 +244,7 @@ Now that we have a file list, we can loop over it, and import each file before s
 
     def BatchAnalysis(self, saveplots):
         """
-        Function save the necessary figures.
+        Function to save the necessary figures.
     
         Parameters
         ----------
@@ -263,8 +263,6 @@ Now that we have a file list, we can loop over it, and import each file before s
         for ii, file in enumerate(filelist):
             self.data, self.clusters, self.markers, self.time, self.framerate, self.datatype, self.history, self.identifier, self.channels, nomarker = SpikeFunctions.OpenRecording(directory, file)
             
-            
-            
             if saveplots[0]:
                 for jj, cnvs in enumerate(self.cnvss_averagewave):
                     cnvs.fig.savefig(f"saved/{self.filename[:-4]}_avgwave_{jj+1}.png")
@@ -281,9 +279,9 @@ Now that we have a file list, we can loop over it, and import each file before s
 
 </details>
 
-In between the data import and saving the figures, we should update the figures. For this we can mostly use the functions already present in GUIFunctions.
+In between the data import and saving the figures, we should update the figures. For this we can mostly use the functions already present in `GUIFunctions`.
 <details>
-    <summary>The code for updating the figures will look as follows:</summary>
+    <summary>The functions for updating the figures are:</summary>
 
     AverageWaveform(self)
     InterSpikeInterval(self)
@@ -293,7 +291,7 @@ In between the data import and saving the figures, we should update the figures.
 
 </details>
 
-This is not complete yet, however, since we also need to pass through the parameters for the auto-correlation and cross-correlation. Inspecting the functions for auto- and cross-correlation will show that the parameters are pulled directly from the GUI. This leaves us with two options, the first is to adjust the code so that the parameters will be given as parameters, and the second option is to directly set the parameters in the GUI before the correlations are ran. For this guide, we will go with the second option. To do this, we first need know from which variables we need to pull the parameters.
+This is not complete yet, however, since we also need to pass through the parameters for the auto-correlation and cross-correlation. Inspecting the functions for auto- and cross-correlation will show that the parameters are pulled directly from the GUI. This leaves us with two options, the first is to adjust the code so that the parameters will be given as parameters to the function, and the second option is to directly set the parameters in the GUI before the correlations are ran. For this guide, we will go with the second option. To do this, we first need know from which variables we need to pull the parameters.
 <details>
     <summary>For the auto-correlation:</summary>
 There is only one parameter as input, which is a double spinbox. Mimicking this in the Batch analysis tab will leave us with a single variable that will hold a list of double spinboxes, one for each file. In this guide this variable will be named `self.dsps_batchautotime`.
@@ -308,7 +306,7 @@ There is only one parameter as input, which is a double spinbox. Mimicking this 
 
 <details>
     <summary>For the cross-correlation:</summary>
-There is are several parameters as input. Mimicking this in the Batch analysis tab will leave us with a variable that will hold a list of double spinboxes, one for each file. In this guide this variable will be named `self.dsps_batchcrosstime`. As well as a total of 4 variables for selecting the channels with clusters or marker. Which will be named `self.cbs_batchcrosscl1`, `self.cbs_batchcrossch1`, `self.cbs_batchcrosscl2`, `self.cbs_batchcrossch2`.
+There are several parameters as input. Mimicking this in the Batch analysis tab will leave us with a variable that will hold a list of double spinboxes, one for each file. In this guide this variable will be named `self.dsps_batchcrosstime`. As well as a total of 4 variables for selecting the channels with clusters or marker. Which will be named `self.cbs_batchcrosscl1`, `self.cbs_batchcrossch1`, `self.cbs_batchcrosscl2`, `self.cbs_batchcrossch2`.
 
 <details>
     <summary>Implementing this will result in the following code snippet:</summary>
@@ -323,11 +321,11 @@ There is are several parameters as input. Mimicking this in the Batch analysis t
 </details>
 
 <details>
-    <summary>Implementing both of these code snippets will result in the following function:</summary>
+    <summary>Implementing all three of these code snippets will result in the following function:</summary>
 
     def BatchAnalysis(self, saveplots):
         """
-        Function save the necessary figures.
+        Function to save the necessary figures.
     
         Parameters
         ----------
@@ -386,7 +384,7 @@ This function is done for now, so we can work on the function that will update t
 
 </details>
 
-Now that we have the file list, we need to filter the files based on the content, since all our analysis options will require the cluster data, we can filter on that.
+Now that we have the file list, we need to filter the files based on the content, since all our analysis options will require cluster data, we can filter on that.
 
 <details>
     <summary>Code for filtering the file list</summary>
@@ -443,7 +441,7 @@ Knowing these things, we can expand the function to clear the file list and then
         self.gridLayout_14.addWidget(self.btn_RunBatch, ii+3, 5, 1, 1)
         self.gridLayout_14.addItem(self.vSp_BatchFiles, ii+2, 2, 1, 1)
 
-If you want to test the function, you can do so by adding two lines to the `__init__` function in GUIMain.py.
+If you want to test the function, you can do so by adding two lines to the `__init__` function in `GUIMain.py`.
 <details>
     <summary>These lines are:</summary>
 
@@ -492,7 +490,7 @@ To finish the rows, we will need to add the parameter input widgets. For this we
 
 </details>
 
-Now we need to expand this function with retrieving the channel, cluster and marker data for each file and adding those to the comboboxes. Since changing the channel will recheck the available clusters in the current code for the cross-correlation. We can either follow that, or have the comboboxes have static content. For this guide, we will go with updating the clusters dynamically. To prevent having to reimport the files every time a channel changes, we will store the channels, clusters and markers in a dictionary. This variable will be called `self.batchclusterinfo`. This variable will be initialised in GUIMain.py, specifically in the __init__ function.
+Now we need to expand this function with retrieving the channel, cluster and marker data for each file and adding those to the comboboxes. Since changing the channel will recheck the available clusters in the current code for the cross-correlation. We can either follow that, or have the comboboxes have static content. For this guide, we will go with updating the clusters dynamically. To prevent having to reimport the files every time a channel changes, we will store the channels, clusters and markers in a dictionary. This variable will be called `self.batchclusterinfo`. This variable will be initialised in `GUIMain.py`, specifically in the `__init__` function.
 
 <details>
     <summary>Importing the data.</summary>
@@ -526,8 +524,8 @@ To add the clusters to the comboboxes, we can do that in the same for loop. The 
 
 There is one last thing left to do for this function, and that is to update the cluster comboboxes when the channel comboboxes are changed.
 <details>
-    <summary>Final function for updating the rows</summary>
-The code for connecting the text change of the channel comboboxes should be placed at the near end or at the end, to prevent it from being ran an unnecessary amount of time. They should also be disconnected at the beginning of the function to prevent them from calling the functions while we are updating the comboboxes.
+    <summary>Final function for updating the comboboxes</summary>
+The code for connecting the text change of the channel comboboxes should be placed near the end or at the end, to prevent it from being ran an unnecessary amount of time. They should also be disconnected at the beginning of the function to prevent them from calling the functions while we are updating the comboboxes.
 
     def BatchUpdateFiles(self):
         """Function to update the file list in the Batch analysis tab"""
@@ -576,7 +574,7 @@ The code for connecting the text change of the channel comboboxes should be plac
         self.gridLayout_14.addWidget(self.btn_RunBatch, ii*3+5, 5, 1, 1)
         self.gridLayout_14.addItem(self.vSp_BatchFiles, ii*3+4, 2, 1, 1)
 
-There are a lot of for loops that iterate over the same range, try to compact them!
+Extra exercise: There are a lot of for loops that iterate over the same range, try to compact them!
 </details>
 
 For the last function we make, it should update the cluster comboboxes. To start we should clear the cluster comboboxes.
@@ -596,34 +594,190 @@ Next, we should add cluster data based on the selected channel or marker.
 <details>
     <summary>Adding cluster data</summary>
 
-    for ii in range(len(self.cbs_batchcrossch1)):
-        file = self.chs_batchfiles[ii].text()
-        channel = self.cbs_batchcrossch1[ii].getCurrentText()
-        try:
-            clusters = self.batchclusterinfo[file][channel]
-        except KeyError:
-            clusters = []
-        self.cbs_batchcrosscl1[ii].addItems(clusters)
-        channel = self.cbs_batchcrossch2[ii].getCurrentText()
-        try:
-            clusters = self.batchclusterinfo[file][channel]
-        except KeyError:
-            clusters = []
-        self.cbs_batchcrosscl2[ii].addItems(clusters)
+    def batchclusterupdate(self):
+        """Function to update the cluster comboboxes"""
+        [self.cbs_batchcrosscl1[ii].clear() for ii in range(len(self.cbs_batchcrosscl1))]
+        [self.cbs_batchcrosscl2[ii].clear() for ii in range(len(self.cbs_batchcrosscl2))]
+        for ii in range(len(self.cbs_batchcrossch1)):
+            file = self.chs_batchfiles[ii].text()
+            channel = self.cbs_batchcrossch1[ii].getCurrentText()
+            try:
+                clusters = self.batchclusterinfo[file][channel]
+            except KeyError:
+                clusters = []
+            self.cbs_batchcrosscl1[ii].addItems(clusters)
+            channel = self.cbs_batchcrossch2[ii].getCurrentText()
+            try:
+                clusters = self.batchclusterinfo[file][channel]
+            except KeyError:
+                clusters = []
+            self.cbs_batchcrosscl2[ii].addItems(clusters)
 
 </details>
 
 That were all the functions that needed to be made in GUIFunctions.py.
 
 ## Connecting functions to GUI elements
-To connect the new functions to the GUI, the GUIMain.py file should be modified by adding new functions in the class. These functions should disable/enable the elements of the GUI that should not be called while the function is running and call the appropriate (new) functions located within the GUIFunctions.py file.
+To connect the new functions to the GUI, the `GUIMain.py` file should be modified by adding new functions in the class. These functions should disable/enable the elements of the GUI that should not be called while the function is running and call the appropriate (new) functions located within the `GUIFunctions.py` file.
 
 #### Batch analysis feature example
+For the batch analysis, there already is an empty function that can be used for it. It is located in `GUIMain.py` around line 220 by default, and is called `BatchAnalysis`. Firstly, we will be adding most of the variables we created in the previous functions to the `__init__` function in `GUIMain.py`.
 
+<details>
+    <summary>The variables to add</summary>
+The variables that matter are those that have not been set before and are potentially used before they are being set. Although, in most cases even if they are always set before being used, it is good practice to always initialise them in this manner.
 
+    self.chs_batchfiles = []
+    self.batchclusterinfo = {}
+    self.cbs_batchcrossch1 = []
+    self.cbs_batchcrossch2 = []
 
-Potential challenges:
-* A different method to be able to set parameters from those mentioned, or think of your own method.
+</details>
+
+Secondly, we will disable the appropriate buttons, for this we need to know which functions will be ran.
+
+<details>
+    <summary>Disabling the relevant buttons</summary>
+The functions that have been used that connect in some way to a button are:
+
+    SpikeFunctions.OpenRecording() which is connected to all the buttons to save files
+    AverageWaveform() which is connected to the average waveform generation
+    InterSpikeInterval() which is connected to the interspike interval generation
+    AmplitudeDistribution() which is connected to the amplitude distribution generation
+    AutoCorrelation() which is connected to the auto-correlation generation
+    CrossCorrelation() which is connected to the cross-correlation generation
+
+However, not all of these functions will be ran always. Since we can select which analyses will be performed over the datasets, we can use the selection method to indicate which buttons should be turned off and which can be left on.
+
+<details>
+    <summary>The code to get a list of booleans for which buttons to disable</summary>
+
+    def BatchAnalysis(self):
+        """
+        Method for batch analysis, not implemented by default.
+        See the wiki for how to implement this:
+            https://github.com/LukSullock/SpikeAnalysis/wiki/Adding-functionalities-to-the-Spike-Analysis-Tool
+        
+        """
+        batchfuncrun = [self.ch_AvgWave.isChecked(), self.ch_ISI.isChecked(), self.ch_AmpDis.isChecked(), self.ch_AutoCorr.isChecked(), self.ch_CrossCorr.isChecked()]
+
+</details>
+Now that we have the list of which analyses will be performed, we can use that list to disable the relevant buttons. Don't forget to add code to reenable all the buttons at the end of the function!
+
+<details>
+    <summary>Code to disable the buttons</summary>
+Note that for reenabling the buttons, we can do without the if-statements, since it does not matter if we reenable an already enabled button.
+
+    def BatchAnalysis(self):
+        """
+        Method for batch analysis, not implemented by default.
+        See the wiki for how to implement this:
+            https://github.com/LukSullock/SpikeAnalysis/wiki/Adding-functionalities-to-the-Spike-Analysis-Tool
+        
+        """
+        batchfuncrun = [self.ch_AvgWave.isChecked(), self.ch_ISI.isChecked(), self.ch_AmpDis.isChecked(), self.ch_AutoCorr.isChecked(), self.ch_CrossCorr.isChecked()]
+        self.btn_savefilt.setEnabled(False)
+        self.btn_savefilt.setStyleSheet(u"background-color: rgb(93, 93, 93);")
+        self.btn_savedatasel.setEnabled(False)
+        self.btn_savedatasel.setStyleSheet(u"background-color: rgb(93, 93, 93);")
+        self.btn_savespikes.setEnabled(False)
+        self.btn_savespikes.setStyleSheet(u"background-color: rgb(93, 93, 93);")
+        if batchfuncrun[0]:
+            self.btn_getwaveforms.setEnabled(False)
+            self.btn_getwaveforms.setStyleSheet(u"background-color: rgb(93, 93, 93);")
+        if batchfuncrun[1]:
+            self.btn_getisi.setEnabled(False)
+            self.btn_getisi.setStyleSheet(u"background-color: rgb(93, 93, 93);")
+        if batchfuncrun[2]:
+            self.btn_getamplitude.setEnabled(False)
+            self.btn_getamplitude.setStyleSheet(u"background-color: rgb(93, 93, 93);")
+        if batchfuncrun[3]:
+            self.btn_getautocorr.setEnabled(False)
+            self.btn_getautocorr.setStyleSheet(u"background-color: rgb(93, 93, 93);")
+        if batchfuncrun[4]:
+            self.btn_getcrosscorr.setEnabled(False)
+            self.btn_getcrosscorr.setStyleSheet(u"background-color: rgb(93, 93, 93);")
+        
+        
+        
+        self.btn_savefilt.setEnabled(True)
+        self.btn_savefilt.setStyleSheet(u"background-color: rgb(0, 255, 0);")
+        self.btn_savedatasel.setEnabled(True)
+        self.btn_savedatasel.setStyleSheet(u"background-color: rgb(0, 255, 0);")
+        self.btn_savespikes.setEnabled(True)
+        self.btn_savespikes.setStyleSheet(u"background-color: rgb(0, 255, 0);")
+        self.btn_getwaveforms.setEnabled(True)
+        self.btn_getwaveforms.setStyleSheet(u"background-color: rgb(0, 255, 0);")
+        self.btn_getisi.setEnabled(True)
+        self.btn_getisi.setStyleSheet(u"background-color: rgb(0, 255, 0);")
+        self.btn_getamplitude.setEnabled(True)
+        self.btn_getamplitude.setStyleSheet(u"background-color: rgb(0, 255, 0);")
+        self.btn_getautocorr.setEnabled(True)
+        self.btn_getautocorr.setStyleSheet(u"background-color: rgb(0, 255, 0);")
+        self.btn_getcrosscorr.setEnabled(True)
+        self.btn_getcrosscorr.setStyleSheet(u"background-color: rgb(0, 255, 0);")
+
+</details>
+</details>
+
+Now that the relevant buttons are disabled, we can start adding the functions that need to be called.
+
+<details>
+    <summary>Final function in `GUIMain.py`</summary>
+
+    def BatchAnalysis(self):
+        """
+        Method for batch analysis, not implemented by default.
+        See the wiki for how to implement this:
+            https://github.com/LukSullock/SpikeAnalysis/wiki/Adding-functionalities-to-the-Spike-Analysis-Tool
+        
+        """
+        batchfuncrun = [self.ch_AvgWave.isChecked(), self.ch_ISI.isChecked(), self.ch_AmpDis.isChecked(), self.ch_AutoCorr.isChecked(), self.ch_CrossCorr.isChecked()]
+        self.btn_savefilt.setEnabled(False)
+        self.btn_savefilt.setStyleSheet(u"background-color: rgb(93, 93, 93);")
+        self.btn_savedatasel.setEnabled(False)
+        self.btn_savedatasel.setStyleSheet(u"background-color: rgb(93, 93, 93);")
+        self.btn_savespikes.setEnabled(False)
+        self.btn_savespikes.setStyleSheet(u"background-color: rgb(93, 93, 93);")
+        if batchfuncrun[0]:
+            self.btn_getwaveforms.setEnabled(False)
+            self.btn_getwaveforms.setStyleSheet(u"background-color: rgb(93, 93, 93);")
+        if batchfuncrun[1]:
+            self.btn_getisi.setEnabled(False)
+            self.btn_getisi.setStyleSheet(u"background-color: rgb(93, 93, 93);")
+        if batchfuncrun[2]:
+            self.btn_getamplitude.setEnabled(False)
+            self.btn_getamplitude.setStyleSheet(u"background-color: rgb(93, 93, 93);")
+        if batchfuncrun[3]:
+            self.btn_getautocorr.setEnabled(False)
+            self.btn_getautocorr.setStyleSheet(u"background-color: rgb(93, 93, 93);")
+        if batchfuncrun[4]:
+            self.btn_getcrosscorr.setEnabled(False)
+            self.btn_getcrosscorr.setStyleSheet(u"background-color: rgb(93, 93, 93);")
+        
+        GUIFunctions.BatchAnalysis(self, batchfuncrun)
+        
+        self.btn_savefilt.setEnabled(True)
+        self.btn_savefilt.setStyleSheet(u"background-color: rgb(0, 255, 0);")
+        self.btn_savedatasel.setEnabled(True)
+        self.btn_savedatasel.setStyleSheet(u"background-color: rgb(0, 255, 0);")
+        self.btn_savespikes.setEnabled(True)
+        self.btn_savespikes.setStyleSheet(u"background-color: rgb(0, 255, 0);")
+        self.btn_getwaveforms.setEnabled(True)
+        self.btn_getwaveforms.setStyleSheet(u"background-color: rgb(0, 255, 0);")
+        self.btn_getisi.setEnabled(True)
+        self.btn_getisi.setStyleSheet(u"background-color: rgb(0, 255, 0);")
+        self.btn_getamplitude.setEnabled(True)
+        self.btn_getamplitude.setStyleSheet(u"background-color: rgb(0, 255, 0);")
+        self.btn_getautocorr.setEnabled(True)
+        self.btn_getautocorr.setStyleSheet(u"background-color: rgb(0, 255, 0);")
+        self.btn_getcrosscorr.setEnabled(True)
+        self.btn_getcrosscorr.setStyleSheet(u"background-color: rgb(0, 255, 0);")
+
+</details>
+
+Potential extra challenges:
+* Code a different method to be able to set parameters for the batch analysis from those mentioned, or think of your own method.
 * Expand the Batch analysis to be able to optionally save the cluster data as .csv as well.
 * Being able to select for each file individually in the batch analysis which analyses will be performed on it.
 * Adjust the file selection in the batch analysis, so that it will only use the latest of a series of data files.
