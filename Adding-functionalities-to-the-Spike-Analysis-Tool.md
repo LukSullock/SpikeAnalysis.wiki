@@ -776,7 +776,7 @@ Now that the relevant buttons are disabled, we can start adding the functions th
 
 </details>
 
-Potential extra challenges:
+### Potential extra challenges:
 * Code a different method to be able to set parameters for the batch analysis from those mentioned, or think of your own method.
 * Expand the Batch analysis to be able to optionally save the cluster data as .csv as well.
 * Being able to select for each file individually in the batch analysis which analyses will be performed on it.
