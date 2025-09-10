@@ -646,6 +646,7 @@ The functions that have been used that connect in some way to a button are:
     AmplitudeDistribution() which is connected to the amplitude distribution generation
     AutoCorrelation() which is connected to the auto-correlation generation
     CrossCorrelation() which is connected to the cross-correlation generation
+    BatchAnalysis() which is connected to the batch analysis
 
 However, not all of these functions will be ran always. Since we can select which analyses will be performed over the datasets, we can use the selection method to indicate which buttons should be turned off and which can be left on.
 
@@ -682,6 +683,8 @@ Note that for reenabling the buttons, we can do without the if-statements, since
         self.btn_savedatasel.setStyleSheet(u"background-color: rgb(93, 93, 93);")
         self.btn_savespikes.setEnabled(False)
         self.btn_savespikes.setStyleSheet(u"background-color: rgb(93, 93, 93);")
+        self.btn_RunBatch.setEnabled(False)
+        self.btn_RunBatch.setStyleSheet(u"background-color: rgb(93, 93, 93);")
         if batchfuncrun[0]:
             self.btn_getwaveforms.setEnabled(False)
             self.btn_getwaveforms.setStyleSheet(u"background-color: rgb(93, 93, 93);")
@@ -706,6 +709,8 @@ Note that for reenabling the buttons, we can do without the if-statements, since
         self.btn_savedatasel.setStyleSheet(u"background-color: rgb(0, 255, 0);")
         self.btn_savespikes.setEnabled(True)
         self.btn_savespikes.setStyleSheet(u"background-color: rgb(0, 255, 0);")
+        self.btn_RunBatch.setEnabled(True)
+        self.btn_RunBatch.setStyleSheet(u"background-color: rgb(0, 255, 0);")
         self.btn_getwaveforms.setEnabled(True)
         self.btn_getwaveforms.setStyleSheet(u"background-color: rgb(0, 255, 0);")
         self.btn_getisi.setEnabled(True)
@@ -775,6 +780,18 @@ Now that the relevant buttons are disabled, we can start adding the functions th
         self.btn_getcrosscorr.setStyleSheet(u"background-color: rgb(0, 255, 0);")
 
 </details>
+
+The last thing to do before we are finished with adding the batch analysis, is to connect the batch analysis button to the `BatchAnalysis` function we created in `GUIMain.py`. This should be done in the `__init__` function.
+
+<details>
+    <summary>The last line to add</summary>
+
+    self.btn_RunBatch.clicked.connect(self.BatchAnalysis)
+
+</details>
+
+You are now finished with adding the batch analysis to the GUI!\
+In the next paragraph, a list of a few challenges varying in difficulty is added if you wish to try coding something extra without a guide.
 
 ### Potential extra challenges:
 * Code a different method to be able to set parameters for the batch analysis from those mentioned, or think of your own method.
