@@ -265,16 +265,16 @@ Now that we have a file list, we can loop over it, and import each file before s
             
             if saveplots[0]:
                 for jj, cnvs in enumerate(self.cnvss_averagewave):
-                    cnvs.fig.savefig(f"saved/{self.filename[:-4]}_avgwave_{jj+1}.png")
+                    cnvs.fig.savefig(f"saved/{file[:-4]}_avgwave_{jj+1}.png")
             if saveplots[1]:
-                self.cnvs_isi.fig.savefig(f"saved/{self.filename[:-4]}_isi.png")
+                self.cnvs_isi.fig.savefig(f"saved/{file[:-4]}_isi.png")
             if saveplots[2]:
-                self.cnvs_amplitudedis.fig.savefig(f"saved/{self.filename[:-4]}_ampdis.png")
+                self.cnvs_amplitudedis.fig.savefig(f"saved/{file[:-4]}_ampdis.png")
             if saveplots[3]:
                 for jj, cnvs in enumerate(self.cnvss_autocorr):
-                    cnvs.fig.savefig(f"saved/{self.filename[:-4]}_autocorr_{jj+1}.png")
+                    cnvs.fig.savefig(f"saved/{file[:-4]}_autocorr_{jj+1}.png")
             if saveplots[4]:
-                self.cnvs_crosscorr.fig.savefig(f"saved/{self.filename[:-4]}_crosscorr.png")
+                self.cnvs_crosscorr.fig.savefig(f"saved/{file[:-4]}_crosscorr.png")
     
 
 </details>
@@ -306,16 +306,27 @@ There is only one parameter as input, which is a double spinbox. Mimicking this 
 
 <details>
     <summary>For the cross-correlation:</summary>
-There are several parameters as input. Mimicking this in the Batch analysis tab will leave us with a variable that will hold a list of double spinboxes, one for each file. In this guide this variable will be named `self.dsps_batchcrosstime`. As well as a total of 4 variables for selecting the channels with clusters or marker. Which will be named `self.cbs_batchcrosscl1`, `self.cbs_batchcrossch1`, `self.cbs_batchcrosscl2`, `self.cbs_batchcrossch2`.
+There are several parameters as input. Mimicking this in the Batch analysis tab will leave us with a variable that will hold a list of double spinboxes, one for each file. In this guide this variable will be named `self.dsps_batchcrosstime`. As well as a total of 4 variables for selecting the channels with clusters or marker. Which will be named `self.cbs_batchcrosscl1`, `self.cbs_batchcrossch1`, `self.cbs_batchcrosscl2`, `self.cbs_batchcrossch2`. Don't forget that you need to disconnect the comboboxes, clear them, and then add the necessary items.
 
 <details>
     <summary>Implementing this will result in the following code snippet:</summary>
-
+    
     self.dsp_crosstime.setValue(self.dsps_batchcrosstime[ii].value())
-    self.cb_crosscl1.setCurrentText(self.cbs_batchcrosscl1[ii].currentText())
-    self.cb_crossch1.setCurrentText(self.cbs_batchcrossch1[ii].currentText())
-    self.cb_crosscl2.setCurrentText(self.cbs_batchcrosscl2[ii].currentText())
-    self.cb_crossch2.setCurrentText(self.cbs_batchcrossch2[ii].currentText())
+    
+    self.cb_crossch1.currentTextChanged.disconnect()
+    self.cb_crossch2.currentTextChanged.disconnect()
+    self.cb_crosscl1.clear()
+    self.cb_crossch1.clear()
+    self.cb_crosscl2.clear()
+    self.cb_crossch2.clear()
+    
+    self.cb_crosscl1.addItem(self.cbs_batchcrosscl1[ii].currentText())
+    self.cb_crossch1.addItem(self.cbs_batchcrossch1[ii].currentText())
+    self.cb_crosscl2.addItem(self.cbs_batchcrosscl2[ii].currentText())
+    self.cb_crossch2.addItem(self.cbs_batchcrossch2[ii].currentText())
+    
+    self.cb_crossch1.currentTextChanged.connect(self.CrosscorrSelectChange1)
+    self.cb_crossch2.currentTextChanged.connect(self.CrosscorrSelectChange2)
 
 </details>
 </details>
@@ -344,12 +355,25 @@ There are several parameters as input. Mimicking this in the Batch analysis tab 
         for ii, file in enumerate(filelist):
             self.data, self.clusters, self.markers, self.time, self.framerate, self.datatype, self.history, self.identifier, self.channels, nomarker = SpikeFunctions.OpenRecording(directory, file)
             
+            self.SetFulldata()
+            
             self.dsp_autotime.setValue(self.dsps_batchautotime[ii].value())
             self.dsp_crosstime.setValue(self.dsps_batchcrosstime[ii].value())
-            self.cb_crosscl1.setCurrentText(self.cbs_batchcrosscl1[ii].currentText())
-            self.cb_crossch1.setCurrentText(self.cbs_batchcrossch1[ii].currentText())
-            self.cb_crosscl2.setCurrentText(self.cbs_batchcrosscl2[ii].currentText())
-            self.cb_crossch2.setCurrentText(self.cbs_batchcrossch2[ii].currentText())
+            
+            self.cb_crossch1.currentTextChanged.disconnect()
+            self.cb_crossch2.currentTextChanged.disconnect()
+            self.cb_crosscl1.clear()
+            self.cb_crossch1.clear()
+            self.cb_crosscl2.clear()
+            self.cb_crossch2.clear()
+            
+            self.cb_crosscl1.addItem(self.cbs_batchcrosscl1[ii].currentText())
+            self.cb_crossch1.addItem(self.cbs_batchcrossch1[ii].currentText())
+            self.cb_crosscl2.addItem(self.cbs_batchcrosscl2[ii].currentText())
+            self.cb_crossch2.addItem(self.cbs_batchcrossch2[ii].currentText())
+            
+            self.cb_crossch1.currentTextChanged.connect(self.CrosscorrSelectChange1)
+            self.cb_crossch2.currentTextChanged.connect(self.CrosscorrSelectChange2)
             
             AverageWaveform(self)
             InterSpikeInterval(self)
