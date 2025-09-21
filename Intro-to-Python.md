@@ -566,7 +566,7 @@ except FileNotFoundError:
     nomarker=[traceback.format_exc()]
     markersCSV=[]
 ```
-In this code a marker file is being tried to open, this file is not present for every data file, however, so when it cannot find the file a FileNotFoundError will be raised. Normally, this would result in the code to crash and stop working, with the try-except statement, this error will be caught with the `except FileNotFoundError:` part, and the code in the except block will be ran instead of the remainder of the code in the try block. Note that the code up until the line that gave the error will be ran.
+In this code a marker file is being tried to open, this file is not present for every data file, however, so when it cannot find the file a FileNotFoundError will be raised. Normally, this would result in the code to crash and stop working, with the try-except statement, this error will be caught with the `except FileNotFoundError:` part, and the code in the except block will be ran instead of the remainder of the code in the try block. Note that the code up until the line that gave the error will be ran and then the code in the except block only if there was an error.
 
 
 ### Installing libraries
