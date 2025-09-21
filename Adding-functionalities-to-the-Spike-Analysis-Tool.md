@@ -1,5 +1,4 @@
----Under construction---\
---Note: the code in this guide has not been extensively tested, so there can be bugs within it--
+---Note: the code in this guide has not been extensively tested yet, so there can be bugs within it---
 
 
 This is a guide intended to show how you can add features to the Spike Analysis Tool.
