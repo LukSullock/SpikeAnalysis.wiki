@@ -1,4 +1,4 @@
----The Using Python in Spyder chapter is currently being improved, most of the changes include clearer examples and a few added explanations (currently only the try-except statement has yet to be fully added)---
+---The Using Python in Spyder chapter is currently being improved, most of the changes include clearer examples---
 
 
 # Definitions
@@ -553,6 +553,21 @@ my_created_class.my_function1()
 ```
 
 ### Try-except statement
+The try statement lets you test a code block for errors and use those errors to determine what happens next. An example of a try-except statement from the Spike Analysis Tool code (within the OpenRecording function in SpikeFunctions.py) is as follows:
+```python
+filename = "Strijder.wav"
+
+markername =f"{filename[:-4]}-events.txt"
+markerfile=os.path.join(folder, markername)
+try:
+    with open(markerfile, encoding="utf8") as csvfile:
+        markersCSV=np.genfromtxt(csvfile, delimiter=',')
+except FileNotFoundError:
+    nomarker=[traceback.format_exc()]
+    markersCSV=[]
+```
+In this code a marker file is being tried to open, this file is not present for every data file, however, so when it cannot find the file a FileNotFoundError will be raised. Normally, this would result in the code to crash and stop working, with the try-except statement, this error will be caught with the `except FileNotFoundError:` part, and the code in the except block will be ran instead of the remainder of the code in the try block. Note that the code up until the line that gave the error will be ran.
+
 
 ### Installing libraries
 New libraries can easily be installed via pip. This command can be used in both spyder console and the Anaconda terminal. When used in the terminal, make sure you have the correct environment activated. An example to install the library `NumPy`:
