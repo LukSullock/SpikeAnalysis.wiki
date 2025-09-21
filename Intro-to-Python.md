@@ -1,3 +1,5 @@
+---The Using Python in Spyder chapter is currently being improved, most of the changes include clearer examples and a few added explanations (currently only the try-except statement has yet to be fully added)---
+
 
 # Definitions
 Anaconda Prompt    - A terminal with Conda installed. The terminal will have `(base)` before the directory path.\
@@ -174,6 +176,7 @@ x="Hello World"
 print(x)
 ```
 This will print the text `Hello World` in the console.
+
 Multiple variables can be stored within a single variable by using lists. A list is created by typing a comma `,` separated list between brackets `[ ]`. For example:
 ```python
 x=[1,2,3,4,5]
@@ -190,16 +193,49 @@ print(x[1:3]) #this prints the list [2, 3]
 print(x[-3:-1]) #this prints the list [3, “Hello”]
 ```
 
+A different way to store items within a list is by using a dictionary, or dict for short. A dict can be created by using curly brackets `{ }`. The difference between a dict and a list is that a dict makes use of key:value pairs. Which means that every value stored within the dict is connected to a key value.
+For example:
+```python
+type = "SpikerBox"
+data = [1, 2, 3, 4, 5]
+fulldata = {"Datatype": type,
+                  "Data": data}
+```
+
+This creates the dict fulldata with the key:value pairs "Datatype":"SpikerBox" and "Data":[1, 2, 3, 4, 5]. To retrieve a value stored within a dict, you need to index it using the linked key. Note that you cannot index on positions, only on the keys themselves. To retrieve the data for example:
+```python
+print(fulldata["Data"])
+```
+This will print the following:
+```python
+[1, 2, 3, 4, 5]
+```
+
+You can add more key:value pairs after initiation as well by setting a new indexed position:
+```python
+fulldata["Time"] = [0.1, 0.2, 0.3, 0.4, 0.5]
+print(fulldata["Time"])
+```
+This will print:
+```python
+[0.1, 0.2, 0.3, 0.4, 0.5]
+```
+
 ### Variable types
 In python a variable can have one of several types. The most important of these are:
 * String: used for text values
   * All character within quotes. `" "` or `' '`. Can also be triple quotes for multiline strings `""" """` or `''' '''`.
   * Printing a new line in a single line string can be done with `\n`.
     * For example: `"Hello\nWorld"` will print both words on separate lines.
+  * A special case of strings are so-called f-strings. They are used by typing an `f` before the quotes and can take a variables within curly brackets inside the quotes. Those variables will be converted into strings.
+    * For example: `x = f'Hello {[1,2,3]}'` will give the variable x of type string with the value `"Hello [1,2,3]"`. [1,2,3] can be replaced by any variable.
   * Denoted with `str`
-* List: used for multiple data points in a single variable
+* List: used for multiple data points in a single variable.
   * A comma separated list of variables within `[ ]`. These lists can contain lists.
   * Denoted with `list`
+* Dictionary: used for multiple data points attached to a key value in a single variable.
+  * A list of key:value pairs created within `{ }`. Dictionaries within dictionaries are possible.
+  * Denoted with `dict`
 * Integer: used for whole numbers
   * All whole numbers, both positive, negative and 0
   * Denoted with `int`
@@ -362,6 +398,22 @@ for x in animals[0]:
     print(x)
 ```
 
+Another way to use for loops are with so called 1-line for loops. These are made by placing an iterator followed by the for keyword, then the iterator, the in keyword, and lastly the iterable. For example:
+```python
+numberlist = [7, 4, 6, 2, 4, 1, 8]
+[print(x) for x in numberlist]
+```
+
+This will print every value in the variable numberlist. These kind of for loops are especially useful when either calling functions multiple times with potentially different inputs, like in the example above, or to create a variable with the list type. For example:
+```python
+x = [ii for ii in range(10)]
+print(x)
+```
+This creates a variable x containing the list of the integers 0 to 9, and will print the following:
+```python
+[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+```
+
 ### While loops
 A while loop loops through a set of code until the given condition is met. These conditions use the same logic and keywords as the if statement. A while loop is initiated by the while keyword, followed by the condition and a colon :. The looped code follows on the next line with an indentation. For example:
 ```python
@@ -499,6 +551,8 @@ my_created_class=my_class(5, "Hello World")
 print(my_created_class.x)
 my_created_class.my_function1()
 ```
+
+### Try-except statement
 
 ### Installing libraries
 New libraries can easily be installed via pip. This command can be used in both spyder console and the Anaconda terminal. When used in the terminal, make sure you have the correct environment activated. An example to install the library `NumPy`:
