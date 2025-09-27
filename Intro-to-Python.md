@@ -153,9 +153,18 @@ Once you’ve created your first script, you can type in:
 print("Hello World")
 ```
 
-The `print( )` function prints something to the console. Saving and then running the script will result in the text `Hello World` appearing in the console. Multiple values can be printed by separating them with a comma `,`. For example:
+The `print( )` function prints something to the console. Saving and then running the script will result in the following console output:
+```
+Hello World
+```
+
+Multiple values can be printed by separating them with a comma `,`. For example:
 ```python
 print("Hello World", 1)
+```
+This will result in the following console output:
+```
+Hello World 1
 ```
 
 ### Variables
@@ -167,7 +176,12 @@ print(x)
 print(y)
 ```
 
-This code will create the variable x containing the value `5` and the variable y containing the string `Hello World`. Then it will print both variables to the console.
+This code will create the variable x containing the value `5` and the variable y containing the string `Hello World`. Then it will print both variables to the console as follows:
+```
+5
+Hello World
+```
+
 The variable name can contain any alphanumerical symbol and underscore (_A-z_, _0-9_ and _). However, a variable name cannot start with a number. Furthermore, variable names are case sensitive, so a variable named `y` is not the same as a variable named `Y`.
 Changing a variable is as simple as reassigning it. For example:
 ```python
@@ -175,7 +189,10 @@ x=5
 x="Hello World"
 print(x)
 ```
-This will print the text `Hello World` in the console.
+The console output will then be as follows:
+```
+Hello World
+```
 
 Multiple variables can be stored within a single variable by using lists. A list is created by typing a comma `,` separated list between brackets `[ ]`. For example:
 ```python
@@ -184,45 +201,67 @@ y=["Hello", "World"]
 z=[1, "Hello World"]
 ```
 
-A specific value of a list can be extracted by indexing the list. A list can be indexed with the use of brackets `[ ]` directly following the variable name, these brackets contain the index number or range. By giving negative integers, the list can be indexed in reverse. A range can be given using the starting point and ending point separated by a colon `:`. **Note that python starts counting at 0, therefor the first element is retrieved by 0 and not 1. Further note that the range ends before the ending point.** For example:
-```python
-x=[1, 2, 3, "Hello", "World"]
-print(x[0]) #this prints 1
-print(x[-1]) #this prints World
-print(x[1:3]) #this prints the list [2, 3]
-print(x[-3:-1]) #this prints the list [3, “Hello”]
-```
-
-A different way to store items within a list is by using a dictionary, or dict for short. A dict can be created by using curly brackets `{ }`. The difference between a dict and a list is that a dict makes use of key:value pairs. Which means that every value stored within the dict is connected to a key value.
+A specific value of a list can be extracted by indexing the list. A list can be indexed with the use of brackets `[ ]` directly following the variable name, these brackets contain the index number or range. By giving negative integers, the list can be indexed in reverse. A range can be given using the starting point and ending point separated by a colon `:`. Leaving either side of the colon empty means to index to the end of that side.\
+**Note that python starts counting at 0, therefor the first element is retrieved by 0 and not 1. Further note that the range ends before the ending point, so if you want to iterate over the first 3 elements, you can use [0:3].**\
 For example:
 ```python
-type = "SpikerBox"
-data = [1, 2, 3, 4, 5]
-fulldata = {"Datatype": type,
-                  "Data": data}
+x=[1, 2, 3, "Hello", "World"]
+print(x[0])
+print(x[-1])
+print(x[1:3])
+print(x[-3:-1])
+print(x[3:])
+```
+This will print the following in the console:
+```
+1
+World
+[2, 3]
+[3, 'Hello']
+['Hello', 'World']
 ```
 
-This creates the dict fulldata with the key:value pairs "Datatype":"SpikerBox" and "Data":[1, 2, 3, 4, 5]. To retrieve a value stored within a dict, you need to index it using the linked key. Note that you cannot index on positions, only on the keys themselves. To retrieve the data for example:
+A different way to store items within a list is by using a dictionary, or dict for short. A dict can be created by using curly brackets `{ }`. The difference between a dict and a list is that a dict makes use of `key:value` pairs. Which means that every value stored within the dict is connected to a key value.
+For example:
+```python
+datatype = "SpikerBox"
+data = [1, 2, 3, 4, 5]
+fulldata = {"Datatype": datatype,
+                  "Data": data}
+print(fulldata)
+```
+A dict is printed as follows:
+```
+{'Datatype': 'SpikerBox', 'Data': [1, 2, 3, 4, 5]}
+```
+
+This creates the dict fulldata with the `key:value` pairs `"Datatype":"SpikerBox"` and `"Data":[1, 2, 3, 4, 5]`. To retrieve a value stored within a dict, you need to index it using the linked key. Note that you cannot index on positions, only on the keys themselves. To retrieve the data for example:
 ```python
 print(fulldata["Data"])
 ```
 This will print the following:
-```python
+```
 [1, 2, 3, 4, 5]
 ```
 
-You can add more key:value pairs after initiation as well by setting a new indexed position:
+You can add more `key:value` pairs after initiation as well by setting a new indexed position:
 ```python
 fulldata["Time"] = [0.1, 0.2, 0.3, 0.4, 0.5]
 print(fulldata["Time"])
 ```
 This will print:
-```python
+```
 [0.1, 0.2, 0.3, 0.4, 0.5]
 ```
 
 ### Variable types
 In python a variable can have one of several types. The most important of these are:
+* Integer: used for whole numbers
+  * All whole numbers, both positive, negative and 0
+  * Denoted with `int`
+* Float: used for decimal numbers
+  * All decimal numbers
+  * Denoted with `float`
 * String: used for text values
   * All character within quotes. `" "` or `' '`. Can also be triple quotes for multiline strings `""" """` or `''' '''`.
   * Printing a new line in a single line string can be done with `\n`.
@@ -230,57 +269,87 @@ In python a variable can have one of several types. The most important of these 
   * A special case of strings are so-called f-strings. They are used by typing an `f` before the quotes and can take a variables within curly brackets inside the quotes. Those variables will be converted into strings.
     * For example: `x = f'Hello {[1,2,3]}'` will give the variable x of type string with the value `"Hello [1,2,3]"`. [1,2,3] can be replaced by any variable.
   * Denoted with `str`
+* Boolean: true or false
+  * Used with `True` or `False`
+  * Denoted with `bool`
+* NoneType: denotes that the variable has no type, and in most cases is empty
+  * Used with `None`
+  * Denoted with `NoneType`
 * List: used for multiple data points in a single variable.
   * A comma separated list of variables within `[ ]`. These lists can contain lists.
   * Denoted with `list`
 * Dictionary: used for multiple data points attached to a key value in a single variable.
   * A list of key:value pairs created within `{ }`. Dictionaries within dictionaries are possible.
   * Denoted with `dict`
-* Integer: used for whole numbers
-  * All whole numbers, both positive, negative and 0
-  * Denoted with `int`
-* Float: used for decimal numbers
-  * All decimal numbers
-  * Denoted with `float`
-* Boolean: true or false
-  * Used with `True` of `False`
-  * Denoted with `bool`
-* NoneType: denotes that the variable has no type, and in most cases is empty
-  * Used with `None`
-  * Denoted with `NoneType`
 
 By using the `type( )` function, you can discern the type of a variable. For example:
 ```python
 x="Hello World"
 print(type(x))
 ```
-Saving and running this will result in str appearing in the console.
+This will result in the following console output:
+```
+<class 'str'>
+```
 
 Furthermore, variable types can be changed. For example:
 ```python
-x=str(5) # x will be "5"
-y=int("2") # y will be 2
-z=float(9) #z will be 9.0
+x=str(5)
+y=int("2")
+z=float(9)
+print(type(x), x)
+print(type(y), y)
+print(type(z), z)
+```
+This will print the following:
+```
+<class 'str'> 5
+<class 'int'> 2
+<class 'float'> 9.0
 ```
 To be able to do this, it needs to be possible. For example, the next line of code will give a `TypeError`.
 ```python
 list(3)
 ```
+When Spyder runs into an error in the code, it will result in a traceback and causes the code to exit. Later in this guide there will be more on tracebacks. For now you can ignore the details of it. The full traceback will look as follows in the console (Note that in the console it will be partly coloured text):
+```
+---------------------------------------------------------------------------
+TypeError                                 Traceback (most recent call last)
+Cell In[2], line 1
+----> 1 list(3)
+
+TypeError: 'int' object is not iterable
+```
 
 Note that python uses a dot `.` as decimal separator and not a comma `,`.
 ```python
-float("9,1") # this will not work
-float("9.1") # this will work
+float("9.1")
+float("9,1")
+```
+This will give a `ValueError` at the second line (you don't have to understand tracebacks yet):
+```
+---------------------------------------------------------------------------
+ValueError                                Traceback (most recent call last)
+Cell In[4], line 2
+      1 float("9.1")
+----> 2 float("9,1")
+
+ValueError: could not convert string to float: '9,1'
 ```
 
 ### Comments
-In python, everything after an `#` will be ignored. For example:
+Almost always in python, everything after an `#` will be ignored. For example:
 ```python
 x=5
 #x="Hello World"
 print(x)
 ```
-Saving and running the script now, will result in the number `5` appearing in the console and not `Hello World`.
+Running the script will result in the following console output:
+```
+5
+```
+An example for an exception for when this is not ignored, is the `# -*- coding: utf-8 -*-` part that is found at the top of a python file. This line, when on either the first or second line, determines the text encoding, and can be ignored. Don't delete it though.
+
 Another method to create comments is through strings. Strings that aren’t assigned to a variable won't impact how the code is ran. This includes multiline strings. For example:
 ```python
 "This counts as a comment"
@@ -290,13 +359,14 @@ comment as well"""
 ```
 
 ### If-statement
-If statements are important for conditional code. For the comparisons within if statements, logical conditions are used. These conditions include:
+If statements are important for conditional code. For the comparisons within if statements, logical conditions are used most often. These conditions include:
 * Equals: x`==`y
 * Not equals: x`!=`y
 * Less than: x`<`y
 * Less than or equal to: x`<=`y
 * Greater than: x`>`y
 * Greater than or equal to: x`>=`y
+Other things that can be used as the if statement condition are values, where a 0-value equates to `False`, while non-0-values equate to `True`. Lastly, there are some keywords that can be used, like the `in` keyword, to check if a value is within another value.
 
 If statements consist out of the `if` keyword, followed by the logical conditions with a colon `:` and the code indented on the next line. For example:
 ```python
@@ -305,8 +375,12 @@ y=4
 if x>y:
     print("x is greater than y")
 ```
+The console output for this is as follows:
+```
+x is greater than y
+```
 
-Indentations normally consist out of 4 spaces. Spyder automatically adds these on the next after a colon :. All code following the colon : with the same indent is part of the if statement.
+Indentations normally consist out of 4 spaces. Spyder automatically adds these on the next after a colon `:`. All code following the colon `:` with the same indent are part of the if statement.
 If statements can be expanded by the `elif` and `else` keywords. `elif` adds a different condition to the if statement and `else` adds a condition that is used when none of the `if` or `elif` conditions are met. For example:
 ```python
 x=5
@@ -318,15 +392,24 @@ elif x<y:
 else:
     print("x is equal to y")
 ```
+This gives the output:
+```
+x is smaller than y
+```
 
 Python checks the conditions top to bottom. Once a condition has been fulfilled, the remaining conditions are not checked. For example, this only prints the first print statement, and not the second:
 ```python
-x=9
-y=9
-if x==y:
-    print("x is equal to y")
-elif x>=y:
-    print("x is greater or equal to y")
+x=1
+y=2
+z=[1,2,3,4]
+if x in z:
+    print("x is included in z")
+elif y in z:
+    print("y is included in z")
+```
+The console output for this is just:
+```
+x is included in z
 ```
 
 You can also use keywords when you need multiple comparisons in the same if statement. These keywords include:
@@ -344,6 +427,10 @@ z=9
 if x>y and x>z:
     print("x is greater than y and greater than z")
 ```
+Gives:
+```
+x is greater than y and greater than z
+```
 ```python
 x=5
 y=7
@@ -351,11 +438,19 @@ z=3
 if x>y or x>z:
     print("x is greater than y or x is greater than z")
 ```
+Gives:
+```
+x is greater than y or x is greater than z
+```
 ```python
 x=5
 y=7
 if not x>y:
     print("x is not greater than y")
+```
+Gives:
+```
+x is not greater than y
 ```
 
 Lastly, if you wish to have an empty if statement, you can use the `pass` keyword. This keyword also works for other statements such as for loops, while loops and functions. For example:
@@ -384,7 +479,7 @@ Sequences can be set up in several manners.
     * For example: `range(len([4,5,6]))` gives the range `0 1 2`
 * With a string
     * Python handles a string as a sequence of characters and can therefore be looped through.
-Examples:
+For example:
 ```python
 animals=["cat", "dog", "horse"]
 #This for loop prints all the animals by assigning each animal sequentially to the x variable.
@@ -397,20 +492,45 @@ for x in range(len(animals)):
 for x in animals[0]:
     print(x)
 ```
+Gives the output:
+```
+cat
+dog
+horse
+0
+1
+2
+c
+a
+t
+```
 
 Another way to use for loops are with so called 1-line for loops. These are made by placing an iterator followed by the for keyword, then the iterator, the in keyword, and lastly the iterable. For example:
 ```python
 numberlist = [7, 4, 6, 2, 4, 1, 8]
 [print(x) for x in numberlist]
 ```
+This will print every value in the variable numberlist, and gives a list as output:
+```
+7
+4
+6
+2
+4
+1
+8
+Out[13]: [None, None, None, None, None, None, None]
+```
 
-This will print every value in the variable numberlist. These kind of for loops are especially useful when either calling functions multiple times with potentially different inputs, like in the example above, or to create a variable with the list type. For example:
+Note that the number between the brackets `[ ]` after `Out` varies depending how many times you ran something through the console.
+
+These kind of for loops are especially useful when either calling functions multiple times with potentially different inputs, like in the example above, or to create a variable with the list type. For example:
 ```python
 x = [ii for ii in range(10)]
 print(x)
 ```
 This creates a variable x containing the list of the integers 0 to 9, and will print the following:
-```python
+```
 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 ```
 
@@ -422,12 +542,20 @@ while x<6:
     print(x)
     x+=1 #x+=1 is the same as writing x=x+1
 ```
+This gives the output:
+```
+1
+2
+3
+4
+5
+```
   
 **Note that if line 4 is not included the condition for the while loop is never met and therefor the loop will run forever.** If this happens, you can click on the `red square` visible in the top right of the console or by pressing `ctrl+c` (`cmd+c` on Apple computers).
 
 ![Screenshot 2024-09-11 204442](https://github.com/user-attachments/assets/f8550815-0ffe-4538-8135-c7be00257619)
 
-Another way to implement a stop in a while is using the `break` statement. This keyword also works for `for` loops. For example:
+Another way to implement a stop in a while is using the `break` statement. This keyword also works for for loops. For example:
 ```python
 x=1
 while True:
@@ -435,6 +563,14 @@ while True:
     if x==5:
         break
     x+=1
+```
+This gives the output:
+```
+1
+2
+3
+4
+5
 ```
  
 You can also stop the current iteration while continuing the loop with the `continue` statement. This keyword also works for for loops. For example:
@@ -447,12 +583,20 @@ while x<6:
         continue
     print(x)
 ```
+This gives the output:
+```
+1
+2
+4
+5
+6
+```
 
 Just like an if statement, the while loop can be combined with the `else` statement as well. However, the difference is that the `else` statement will always be run if the condition for the while loop is met. For example:
 ```python
 x=1
 #This loop will print the sequence 1 2 3 4 5. Followed by the text End of the loop
-while x<6
+while x<6:
     print(x)
     x+=1
 else:
@@ -464,9 +608,47 @@ while True:
     x+=1
     if x==6:
         break
-   print(x)
+    print(x)
 else:
     print("End of the loop")
+```
+This will output the following:
+```
+1
+2
+3
+4
+5
+End of the loop
+1
+2
+3
+4
+5
+```
+
+An example of a for loop, if statement, 1-line for loops and a while loop from the Spike Analysis Tool can be found at line 308 by default in GUIMain.py, with added comments. This code snippet is located within the function to load in data, and checks for specific values in the history of a dataset.
+```python
+for his in self.history: #for loop to iterate over the history of a dataset stored in self.history
+    if "cut-off" in his: #check for a cut-off threshold in the current history item
+        #If a cut-off threshold has been found, parse the string to get the cut-off value out of it.
+        cutoff_thresh=int(his.split(": ")[-1])
+        #Then check the checkbox for the cut-off value in the GUI
+        self.ch_cutoff.setChecked(True)
+        #Lastly, set the value in the GUI to the found value
+        self.sp_cutoff.setValue(cutoff_thresh)
+    elif "thresholds" in his: #If the history item was not for a cut-off threshold, check if it was for general thresholds instead.
+        #Clear the thresholds in the GUI
+        while self.sps_thresholds: #While loop, since it can be an arbitrary amount of thresholds
+            self.RemoveThreshold() #Call the function that handles removing a threshold
+        #Parse the string to get the threshold values
+        thrstring=his.split(": ")[-1] #Get the relevant data
+        thresholds=[int(float(val)) for val in thrstring.split(", ")] #convert the string data to individual float values using a 1-line for loop
+        [self.AddThreshold() for _ in range(len(thresholds))] #1-line for loop to add the necessary amount of thresholds in the GUI
+        [self.sps_thresholds[ii].setValue(val) for ii, val in enumerate(thresholds)] #1-line for loop to set all the thresholds in the GUI to the correct value
+    elif "recurrence" in his: #As a last check, check if the history item was for the recurrence value
+        recurrence=float(his.split(": ")[-1]) #Parse the string to get the value
+        self.dsp_recurrence.setValue(recurrence) #Set the value in the GUI
 ```
 
 ### Creating Functions
@@ -483,36 +665,50 @@ def my_function( ):
 
 my_function()
 ```
+This outputs:
+```
+Hello World from a function!
+```
 Note that the function needs to be defined first before it can be called.
 Another example of a function with arguments:
 ```python
 def my_function(string_argument):
     print("Hello " + string_argument + "!")
  
-my_function("World") #This prints Hello World!
+my_function("World")
+```
+This prints the following:
+```
+Hello World
 ```
 
 You can add more arguments by separating them with a comma `,`. Note that when calling the function, you need to pass the correct number of arguments to it. You can also assign specific values to specific variables by directly setting them. For example:
 ```python
-def my function(arg1, arg2, arg3):
+def my_function(arg1, arg2, arg3):
     print(arg1)
     print(arg2)
     print(arg3)
 
-my_function(1,2,3) #this prints 1 2 3
-my_function(arg1=3, arg2=1, 2) #this prints 3 1 2
-my_function(1) #this gives a TypeError. my_function(1,2,3,4) would give a TypeError as well.
+my_function(1,2,3)
+my_function(2, arg3=3, arg2=1)
+my_function(1)
 ```
+This gives the output (Still no need to know how to read the traceback):
+```
+1
+2
+3
+2
+1
+3
+---------------------------------------------------------------------------
+TypeError                                 Traceback (most recent call last)
+Cell In[25], line 8
+      6 my_function(1,2,3)
+      7 my_function(2, arg3=3, arg2=1)
+----> 8 my_function(1)
 
-When you do not know how many arguments the function will receive, you can use arbitrary arguments with an asterisk `*` followed by the variable name. For example:
-```python
-def my_function(*args):
-    for argument in args:
-        print(argument)
-
-my_function(1,2,3,4,5) #this prints 1 2 3 4 5
-my_function(1) #this prints 1
-my_function("Hello World!") #this prints Hello World!
+TypeError: my_function() missing 2 required positional arguments: 'arg2' and 'arg3'
 ```
 
 Arguments can also be assigned a default value when the function is created. This way the argument doesn’t need to be set when the function is called. For example:
@@ -520,10 +716,52 @@ Arguments can also be assigned a default value when the function is created. Thi
 def my_function(arg1="Hello World!"):
     print(arg1)
 
-my_function() #this prints Hello World
-my_function(2) #this prints 2
+my_function()
+my_function(2)
 ```
+This prints:
+```
+Hello World!
+2
+```
+Note that arguments with a default value should be placed after the arguments without a default value.
 
+An example of a function from the Spike Analysis tool looks as follows. This code snippet can be found at line 345 in SpikeFunctions.py by default. The function calculates auto- and cross-correlations between 2 spikesets. The triple quote block directly following the function definition is called a doc-string. A doc-string is meant to give an explanation of what the code does, and what the inputs and outputs are. The argument `preinterval` is not defined within the doc-string, since it is not in use currently. Some comments have been added/removed/changed.
+```python
+def cross_correlate(spikeset1, spikeset2, interval, binsize, preinterval=0):
+    """
+    Function to calculate cross-correlation.
+    Giving the same spikeset twice will calculate auto-correlation.
+
+    Parameters
+    ----------
+    spikeset1 : list of int
+        First set of spike timings in frames.
+    spikeset2 : list of int
+        Second set of spike timings in frames.
+    interval : int
+        Interval in frames to calculate cross-correlation in.
+
+    Returns
+    -------
+    cross : numpy.array
+        Array containing the amount of spikes at a given relative datapoint.
+
+    """
+    cross = np.zeros(int(2*interval+1), 'd') #Prepare an array filled with zeros
+    startint=0 #Variable that denotes the index at which the spike search is started
+    for spike in spikeset1: #Iterate over every spike in the first spikeset
+        ii=startint #Set the iterator
+        #Look for the index of the first spike in spikeset2 that is within the given interval
+        while ii<len(spikeset2) and spikeset2[ii]-spike<-max(preinterval, interval):
+            ii+=1
+        startint=ii #Update startint to skip values that are certain to be outside the interval of the next spike
+        #Add spikes to the correct bins
+        while ii<len(spikeset2) and spikeset2[ii]-spike<=max(preinterval, interval):
+            cross[int(spikeset2[ii]-spike+interval)]+=1 #Change interval to preinterval when implementing variable interval sizes on both sides
+            ii+=1
+    return cross
+```
 
 ### Classes
 Classes are meant to bundle variables and functions together. This is especially useful for GUIs.
@@ -551,22 +789,79 @@ my_created_class=my_class(5, "Hello World")
 print(my_created_class.x)
 my_created_class.my_function1()
 ```
+This gives the following output:
+```
+5
+Hello World
+```
 
 ### Try-except statement
-The try statement lets you test a code block for errors and use those errors to determine what happens next. An example of a try-except statement from the Spike Analysis Tool code (within the OpenRecording function in SpikeFunctions.py) is as follows:
+The try statement lets you test a code block for errors and use those errors to determine what happens next. An example of a try-except statement from the Spike Analysis Tool code (within the OpenRecording function in SpikeFunctions.py) is as follows, with some added comments:
 ```python
-filename = "Strijder.wav"
+filename = "Strijder.wav" #Normally an input of the function
 
-markername =f"{filename[:-4]}-events.txt"
-markerfile=os.path.join(folder, markername)
-try:
-    with open(markerfile, encoding="utf8") as csvfile:
-        markersCSV=np.genfromtxt(csvfile, delimiter=',')
-except FileNotFoundError:
-    nomarker=[traceback.format_exc()]
-    markersCSV=[]
+markername =f"{filename[:-4]}-events.txt" #Line 67 by default. Determines the name of the marker file
+markerfile=os.path.join(folder, markername) #Create a path to the marker file
+
+try: #Line 83 by default. Not every data file has an accompanied marker file, so a FileNotFoundError can be expected.
+    with open(markerfile, encoding="utf8") as csvfile: #with open( ) opens a file and closes it automatically once the code goes out of the with block.
+        markersCSV=np.genfromtxt(csvfile, delimiter=',') #Store the information in the file in a variable. The marker files are formatted as comma separated lists.
+except FileNotFoundError: #If the file does not exist, Python will raise a FileNotFoundError, which will be caught and handled by the except statement.
+    nomarker=[traceback.format_exc()] #Pass along the traceback, since it is nice to do so, but not always needed
+    markersCSV=[] #Empty marker list
 ```
 In this code a marker file is being tried to open, this file is not present for every data file, however, so when it cannot find the file a FileNotFoundError will be raised. Normally, this would result in the code to crash and stop working, with the try-except statement, this error will be caught with the `except FileNotFoundError:` part, and the code in the except block will be ran instead of the remainder of the code in the try block. Note that the code up until the line that gave the error will be ran and then the code in the except block only if there was an error.
+
+There are a two main ways to determine the name of the error you want to catch, the first is by looking it up on the internet, the second is by running your code, knowing it will crash and then reading the traceback.\
+An example of a traceback you have seen earlier in this guide, during the function section, is:
+```
+---------------------------------------------------------------------------
+TypeError                                 Traceback (most recent call last)
+Cell In[25], line 8
+      6 my_function(1,2,3)
+      7 my_function(2, arg3=3, arg2=1)
+----> 8 my_function(1)
+
+TypeError: my_function() missing 2 required positional arguments: 'arg2' and 'arg3'
+```
+The structure is important to note, in Spyder the traceback starts with a line of red dashes `-`. Directly underneath this is the type of the error in red, followed by the text `Traceback (most recent call last)`. After this the function calls will be displayed, with the lines at which the errors occurred marked. In this case the call was from `Cell In[25], line 8`, which means the 25th input in the console at line 8. After the function calls, the error will be listed again, but this time with more details about what caused the error. This is a simple error caused by a function call missing 2 required arguments, named `arg2` and `arg3`.
+
+Here is an example of a more complex traceback, caused by removing the try-except statement at line 83 (by default) in the OpenRecording function in SpikeFunctions.py and trying to import grasshopper_doublespike.wav, a dataset without a marker file. File locations have been censored:
+```
+---------------------------------------------------------------------------
+FileNotFoundError                         Traceback (most recent call last)
+File c:\<file location>\spikeanalysis\modules\GUI\GUIMain.py:104, in Main.__init__.<locals>.<lambda>()
+    102 self.Btn_Next.clicked.connect(self.NextTab)
+    103 self.Btn_Previous.clicked.connect(self.PreviousTab)
+--> 104 self.btn_import.clicked.connect(lambda: self.LoadData(True))
+    105 self.actionImport_file.triggered.connect(lambda: self.LoadData(False))
+    106 self.btn_savefilt.clicked.connect(lambda: self.SaveData("filt"))
+
+File c:\<file location>\spikeanalysis\modules\GUI\GUIMain.py:268, in Main.LoadData(self, plotloadeddata)
+    266 direc=os.path.dirname(file)
+    267 #filename is called in GUIFunctions, and data is set within GUIFunctions as well
+--> 268 nomarker=GUIFunctions.ImportData(self, direc)
+    269 self.history=list(self.history)
+    270 if nomarker:
+
+File c:\<file location>\spikeanalysis\modules\GUI\GUIFunctions.py:33, in ImportData(self, directory)
+     32 def ImportData(self, directory):
+---> 33     self.data, self.clusters, self.markers, self.time, self.framerate, self.datatype, self.history, self.identifier, self.channels, nomarker=SpikeFunctions.OpenRecording(directory, self.filename)
+     34     return nomarker
+
+File c:\<file location>\spikeanalysis\modules\analysis\SpikeFunctions.py:84, in OpenRecording(folder, filename)
+     82 nomarker=False
+     83 #try:
+---> 84 with open(markerfile, encoding="utf8") as csvfile:
+     85         markersCSV=np.genfromtxt(csvfile, delimiter=',')
+     86 #except FileNotFoundError:
+     87 #    nomarker=[traceback.format_exc()]
+     88 #    markersCSV=[]
+     89 #setup data from import .wav file
+
+FileNotFoundError: [Errno 2] No such file or directory: 'C:/<file location>/SpikeAnalysis/data\\grasshopper_doublespike-events.txt'
+```
+Here you can see multiple function calls, starting with the function call resulting from the function attached to the data import button. Since this is from a file, you can see the file it is located in, followed by a colon and the line number. If you click on this, you will jump to the displayed line in the file editor in Spyder. This first function call calls the function `self.LoadData(True)`, since this is the marked part of the traceback in this part of the stack. The next call is within the same file, but at line 268 and the function call that is marked is `GUIFunctions.ImportData(self, direc)`. In this way you can track the entire error to the first function that has been called which produced the error. Generally, the first and last function calls of the traceback are the most insightful. For this traceback, the error makes it easy to determine the cause of which states that the file searched for has not been found. In this case, the solution is to implement a way to safeguard against datasets that do not have a marker file, which can be easily done with a try-except statement.
 
 
 ### Installing libraries
@@ -581,13 +876,22 @@ Libraries contain premade functions and can be imported using the import keyword
 import random
 print(random.randint(1, 10)) #this prints a random integer from 1 to 10 (including end points)
 ```
+For me it gave the following output:
+```
+4
+```
 
 You can also import specific functions from libraries using the `from` keyword and rename the library name when importing using the `as` keyword. For example:
 ```python
 import random as rnd
 from random import randint
 print(rnd.randint(1,10))
-print(randint(1.10))
+print(randint(1,10))
+```
+With my output looking like:
+```
+3
+5
 ```
 
 ### Importing data
