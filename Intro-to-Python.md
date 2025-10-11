@@ -1,6 +1,3 @@
----The [Creating a GUI with PyQt5](https://github.com/LukSullock/SpikeAnalysis/wiki/Intro-to-Python#creating-a-gui-with-pyqt5) chapter will be getting screenshots of the widgets in the future---
-
-
 # Definitions
 Anaconda Prompt    - A terminal with Conda installed. The terminal will have `(base)` before the directory path.\
 Conda              - A package manager for Python.\
