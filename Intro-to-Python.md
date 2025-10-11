@@ -1133,42 +1133,92 @@ button.setToolTip("Hello World!")
 #### QCheckBox
 `QCheckBox( )` gives a checkable option button. This can be bistate (checked/unchecked or tristate (checked/partially checked/unchecked). Tristate can be enabled with `.setTristate( )`, `.setCheckState( )` can be used to set the tristate and the `.checkState( )` can be used to get the state. `.setChecked( )` can be used to set the bistate of the checkbox, and the current state can be received with `.isChecked( )`. To send a signal if the state is changed, `.stateChanged( )` can be used.
 
+CheckBox, unchecked:\
+<img width="112" alt="Screenshot 2025-10-11 203135" src="https://github.com/user-attachments/assets/c1d0d884-f837-43ea-8f30-14a13667f97d" />
+
+CheckBox, checked:\
+<img width="106" alt="Screenshot 2025-10-11 203321" src="https://github.com/user-attachments/assets/b60ef876-2b20-437e-8a6c-d800ce9a8f46" />
+
 #### QComboBox
 `QComboBox( )` gives a dropdown list of options. Items can be added per item with `.addItem( )` or per list with `.addItems( )`. The currently selected item’s index can be retrieved with `.currentIndex( )` and the current text can be retrieved with `.currentText( )`. The selected text can be made editable with `.setEditable( )`. To send a signal if the item is changed, the signals `.currentIndexChanged( )` and `.currentTextChanged( )` can be used. To send a signal when the dropdown menu is activated, `.activated( )` can be used.
+
+ComboBox:\
+<img width="343" alt="Screenshot 2025-10-11 203417" src="https://github.com/user-attachments/assets/1544d938-8f30-4388-ada0-0ce164352a06" />
+
+ComboBox, clicked:\
+<img width="344" alt="Screenshot 2025-10-11 203357" src="https://github.com/user-attachments/assets/2b5bed45-59eb-4c9d-84ea-082ccb6f8498" />
 
 #### QLabel
 `QLabel( )` is used for displaying text or images. Text can be set with `.setText( )`. The font can be changed with `.setfont( )` and the text alignment can be set with `.setAlignment( )`. An image can be set with `.setPixMap( )` (must be a `QPixmap( )`), and a movie can be set with `.setMovie( )` (must be a `QMovie( )`). Content can be set to scale with the label with `.setScaledContents( )`.\
 `QPixmaps` can be created by passing an image to `QPixmap( )` and a `QMovie` can be created by passing a gif to `QMovie( )`.
 
+Label:\
+<img width="117" alt="Screenshot 2025-10-11 203524" src="https://github.com/user-attachments/assets/cb3528ad-c2f3-4fe6-9b2c-98e4ecc455fc" />
+
 #### QLineEdit
 `QLineEdit( )` allows users to write a single line of text. The maximum length can be set with `.setMaxLength( )`. Text can be set with `.setText( )` and retrieved with `.text( )`. To send a signal when the text has been edited `.textEdited( )` can be used. To send a signal when the user has pressed on the return key or has clicked somewhere else in the GUI, `.editingFinished( )` can be used. A placeholder text can be set with `.setPlaceholderText( )`. Placeholder text appears when the `QLineEdit` is empty.
+
+LineEdit:\
+<img width="346" alt="Screenshot 2025-10-11 203606" src="https://github.com/user-attachments/assets/4e96649a-cf9d-4016-ad01-07c55c868a59" />
 
 #### QListWidget
 `QListWidget( )` is used for displaying a list of items. Single items can be added using `.addItem( )` or `.insertItem( )` and multiple items can be added using `.addItems( )` or `.insertItems( )`. An item can be removed with `.takeItem( )` and the currently selected item can be retrieved with `.currentItem( )`. Different selection modes can be set with `.setSelectionMode( )`. To send a signal when the selected item changes, `.currentItemChanged( )` can be used.
 
+ListWidget:\
+<img width="261" alt="Screenshot 2025-10-11 203700" src="https://github.com/user-attachments/assets/f2499892-878d-4301-bd15-39a502e05142" />
+
 #### QPushButton
 `QPushButton( )` is a button. The text on a button can be set with `.setText( )` and an icon can be set with `.setIcon( )`. To send a signal when the button is pressed, `.clicked( )` can be used.
 
+PushButton:\
+<img width="339" alt="Screenshot 2025-10-11 203742" src="https://github.com/user-attachments/assets/1c3c5f52-3192-4123-86e9-d544202348d4" />
+
 #### QRadioButton
-`QRadioButton( )`s are mutually exclusive bistate checkboxes. You can use `.isChecked( )` to retrieve the checked state of the radiobutton, and the state can be set with `.setChecked( )`. The text and icon can be set with `.setText( )` and `.setIcon( )` respectively. To send a signal when the radiobutton is pressed, `.clicked( )` can be used.
+`QRadioButton( )`s are mutually exclusive bistate checkboxes. Meaning that if you click on one, the others automatically get unchecked. You can use `.isChecked( )` to retrieve the checked state of the radiobutton, and the state can be set with `.setChecked( )`. The text and icon can be set with `.setText( )` and `.setIcon( )` respectively. To send a signal when the radiobutton is pressed, `.clicked( )` can be used.
+
+RadioButton:\
+<img width="140" alt="Screenshot 2025-10-11 203851" src="https://github.com/user-attachments/assets/67ac9b2e-1f41-4924-9d99-3fa36c574f92" />
+
+Radiobutton, button 1 clicked:\
+<img width="142" alt="Screenshot 2025-10-11 203817" src="https://github.com/user-attachments/assets/2a7ac1c6-5b38-4047-aa9d-9fd47fab11b9" />
 
 #### QSlider
 `QSlider( )` is used to control a bounded value. The minimum and maximum can be set with `.setMinimum( )` and `.setMaximum( )` respectively, and the step size can be set with `.setSingleStep( )`. The value can be set with `.setValue( )`. The position and number of ticks can be set with `.setTickPosition( )` and `.setTickInterval( )` respectively. To send a signal when the slider is pressed, `.sliderPressed( )` can be used, when the slider is moved, `.sliderMoved( )` can be used, and when the value is changed, `.valueChanged( )` can be used.
 
+Slider, vertical on the right, horizontal on the left:\
+<img width="384" alt="Screenshot 2025-10-11 204047" src="https://github.com/user-attachments/assets/772ff8e2-415c-477c-8252-0270669712e8" />
+
 #### QSpinBox
 `QSpinBox( )` is used to select between a fixed of numbers of values. `QDoubleSpinBox( )` can be used for decimal numbers. The minimum and maximum can be set with `.setMinimum( )` and `.setMaximum( )` respectively, or at same time with `.setRange( )`. A prefix and suffix can be set with `.setPrefix( )` and `.setSuffix( )` respectively. The value can be set with `.setValue( )` and retrieved as integer or float with `.value( )` or as text with `.text( )`. To send a signal when the value or text is changed, `.valueChanged( )` and `.textChanged( )` can be used respectively.
+
+SpinBox:\
+<img width="77" alt="Screenshot 2025-10-11 204139" src="https://github.com/user-attachments/assets/34616479-6baf-44bc-89fa-868fb11656f2" />
+
+DoubleSpinBox:\
+<img width="75" alt="Screenshot 2025-10-11 204155" src="https://github.com/user-attachments/assets/ceb03d17-953c-41c6-adf8-44599c82387f" />
 
 #### QTextEdit
 `QTextEdit( )` is a multiline text input widget. Text can be set `.setPlainText( )` or inserted with `.insertPlainText( )`, and can be retrieved with `.toPlainText( )`. To send a signal when the text has been changed, `.textChanged( )` can be used.
 
+TextEdit:\
+<img width="375" alt="Screenshot 2025-10-11 204252" src="https://github.com/user-attachments/assets/125fc7d7-16f7-4a65-8bb0-04e750895075" />
+
 #### QSpacerItem
 `QSpacerItem( )`s are items used to space out things. The size can be set with `.changeSize( )`. The size policy can be set with `.sizePolicy( )`, this can be `QSizePolicy.Fixed`, `QSizePolicy.Minimum`, `QSizePolicy.Maximum`, `QSizePolicy.Preferred`, `QSizePolicy.Expanding`, `QSizePolicy.MinimumExpanding`, or `QSizePolicy.Ignored`.
+
+Spacer items as shown in QtDesigner (In a normal window they are invisible), vertical spacer on the left and horizontal spacer on the right:\
+<img width="378" alt="Screenshot 2025-10-11 202646" src="https://github.com/user-attachments/assets/f0531083-e143-4f67-9dd9-197741e10f33" />
 
 #### QStackedWidget
 `QStackedWidget( )` is used when you want multiple pages in the same window that are not directly navigable by the user. Pages can be added with `.addWidget( )` or `.insertWidget( )` and can be removed with `.removeWidget( )`. These can be navigated with `.setCurrentIndex( )`.
 
+StackedWidget as shown in QtDesigner (Invisible in a normal window):\
+<img width="351" alt="Screenshot 2025-10-11 204455" src="https://github.com/user-attachments/assets/18b708c9-520f-4b27-b264-761d1e329803" />
+
 #### QTabWidget
 `QTabWidget( )` is used when you want multiple user navigable pages in the same window. Pages can be added with `.addTab( )` or `.insertTab( )`. They can be navigated using `.setCurrentIndex( )`. To send a signal when the tab is changed, `.currentChanged( )` can be used. Tabs can be enabled or disabled with `.setTabEnabled( )`.
 
+TabWidget:\
+<img width="340" alt="Screenshot 2025-10-11 204345" src="https://github.com/user-attachments/assets/798f3313-ca4a-43fa-aa5e-32fb034c76f2" />
 
 
