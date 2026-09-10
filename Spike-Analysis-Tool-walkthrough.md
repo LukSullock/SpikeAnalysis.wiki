@@ -163,6 +163,27 @@ N denotes the total amount of spikes within the cluster, not the total amount di
         sometimes it simply is not feasible to split a cluster that has spikes too close to each other.-
 
 21. If there is any indication that you have multiple units in the same cluster, a solution could be to increase or decrease the thresholds surrounding the clusters by relatively small margins, or to add more thresholds. Inspecting the spike sorting plots can help with locating this. Another way to locate which spikes are close to each other is to click on the 'Export as .csv' button in the 'Spike sorting' tab. This will create a .csv file with all the cluster data in it. With the cluster data you can create the interspike intervals in excel, and find out which spikes are too close to each other. Once found, you can determine if it is feasible to split the cluster in two, or to leave it as is. Go to step 4 if you have thresholds to adjust, otherwise continue.
+
+
+Depending on your system and Excel settings, Excel might not open the .csv file correctly. In one of these cases, Excel does not see the text within " as text, but as separate values. A fix for this is copying the following code and placing the code file in the directory with your .csv files, then running it with your IDE of choice:
+
+<details>
+    <summary>Code for the fix</summary>
+
+```python
+import os
+import pandas as pd
+
+for file in os.listdir():
+    if file[-4:] == ".csv":
+        df = pd.read_csv(file)
+        for ii, row in enumerate(df["File info"]):
+            if type(row) == str:
+               df = df.replace(row, row.replace(",", ";"))
+        df.to_csv(f'{file[:-4]}_Fix.csv', index = False)
+```
+</details>
+
 22. (Optional) It is recommended to save your data after finalising your clusters by clicking on the 'Save data' button in the 'Spike sorting' tab.
 23. (Optional) Save the plots by clicking on the save icon above the respective plot.
 
