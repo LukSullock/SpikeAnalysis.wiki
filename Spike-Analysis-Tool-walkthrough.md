@@ -165,23 +165,22 @@ N denotes the total amount of spikes within the cluster, not the total amount di
 21. If there is any indication that you have multiple units in the same cluster, a solution could be to increase or decrease the thresholds surrounding the clusters by relatively small margins, or to add more thresholds. Inspecting the spike sorting plots can help with locating this. Another way to locate which spikes are close to each other is to click on the 'Export as .csv' button in the 'Spike sorting' tab. This will create a .csv file with all the cluster data in it. With the cluster data you can create the interspike intervals in excel, and find out which spikes are too close to each other. Once found, you can determine if it is feasible to split the cluster in two, or to leave it as is. Go to step 4 if you have thresholds to adjust, otherwise continue.
 
 
-Depending on your system and Excel settings, Excel might not open the .csv file correctly. In one of these cases, Excel does not see the text within " as text, but as separate values. A fix for this is copying the following code and placing the code file in the directory with your .csv files, then running it with your IDE of choice:
+Depending on your system and Excel settings, Excel might not open the .csv file correctly. In one of these cases, Excel does not use the correct column and decimal separators. If this is the case, it is recommended to use Rstudio (or Python) to import the dataset and do further data analysis there. If excel has to be used, here are some steps to open the files correctly.
 
 <details>
-    <summary>Code for the fix</summary>
+    <summary>Excel steps to correctly open files (in Dutch)</summary>
 
-```python
-import os
-import pandas as pd
+1. Open Excel
 
-for file in os.listdir():
-    if file[-4:] == ".csv":
-        df = pd.read_csv(file)
-        for ii, row in enumerate(df["File info"]):
-            if type(row) == str:
-               df = df.replace(row, row.replace(",", ";"))
-        df.to_csv(f'{file[:-4]}_Fix.csv', index = False)
-```
+2. In instellingen, zet Excel op Amerikaans en decimaalteken op een punt `.`
+
+3. Gegevens -> Gegevens ophalen -> Uit bestand -> Uit tekstbestand/CSV -> Geen gegevens detecteren -> Laden
+
+4. Markers toevoegen aan het excel bestand door te copy-pasten vanuit het tekst bestand
+
+5. Excel op Nederlands zetten
+
+6. Vervang punten met komma's in de eerste twee kolommen via control + F (cmd + F op Macbook) -> alles vervangen
 </details>
 
 22. (Optional) It is recommended to save your data after finalising your clusters by clicking on the 'Save data' button in the 'Spike sorting' tab.
